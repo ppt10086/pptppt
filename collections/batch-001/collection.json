@@ -1,0 +1,54 @@
+{
+  "id": "batch-001",
+  "title": "一顿饭的路线",
+  "items": [
+    {
+      "id": "original-01",
+      "title": "遮罩式抽拉目录 × 抽拉切换",
+      "en": "Masked Pull-out Tabs",
+      "category": "目录",
+      "summary": "第 1 件经确认的替换素材版。四个标签与四种正文通过独立动画切换。",
+      "sourceStudy": "原视频开场按 30fps 逐帧核对可见锚点和叠化；现存 JPEG 静帧以按时间点叠化的方式展示，原始逐帧数值随 ZIP 提供。预览不代表 PowerPoint 原生放映。",
+      "layout": "竖直暗边固定；四枚编号胶囊在亮暗分界处伸缩。右边依次为双行、单行、三行标题和四组图文。",
+      "layers": "独立底图、暗层、遮罩、四个胶囊、编号、文案以及可点击触发层。",
+      "motion": "6秒正向路线：1→2→3→4。背景叠化、胶囊伸缩和正文位移分别控制；末段四组图文依次从下方入场。",
+      "implementation": "下载工作台 ZIP。按 01-POWERPOINT.md、01-LAYOUT-MOTION.json 和 01-FRAMES.csv 重建可编辑 PPTX；浏览器演示不是 PowerPoint 放映验收。",
+      "slides": [
+        "collections/batch-001/01-shot-0.jpg"
+      ],
+      "poster": "collections/batch-001/01-shot-0.jpg",
+      "frames": [
+        {
+          "time": "1.367s",
+          "label": "单行标题",
+          "image": "collections/batch-001/01-shot-1.jpg",
+          "ms": 1367
+        },
+        {
+          "time": "3.733s",
+          "label": "三行标题",
+          "image": "collections/batch-001/01-shot-2.jpg",
+          "ms": 3733
+        },
+        {
+          "time": "5.967s",
+          "label": "四组图文",
+          "image": "collections/batch-001/01-shot-3.jpg",
+          "ms": 5967
+        }
+      ],
+      "sources": [
+        {
+          "title": "早晨PPT · 原视频开场",
+          "url": "https://www.bilibili.com/video/BV1u2TM6bEeY/"
+        }
+      ],
+      "agentFiles": [
+        "collections/batch-001/01-POWERPOINT.md",
+        "collections/batch-001/01-LAYOUT-MOTION.json",
+        "collections/batch-001/01-FRAMES.csv"
+      ],
+      "rasterTimeline": true
+    }
+  ]
+}
