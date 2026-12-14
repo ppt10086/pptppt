@@ -125,7 +125,6 @@ function movePage(g,from,to){
  const moved=settleOrder([...drop.children[g].querySelectorAll('.entry-page')],from,to,()=>[...drop.children[g].querySelectorAll('.entry-page')]);
  setStatus('已调整连页顺序');return moved;
 }
-function shelfSize(){return (matchMedia('(max-width: 420px)').matches?1:matchMedia('(max-width: 910px)').matches?2:3)*3;}
 function disposeThumb(node){
  const record=thumbs.get(node);
  if(!record)return;
@@ -895,7 +894,7 @@ function renderBench(){
  items.forEach((x,i)=>{
   const row=make('div','entry');row.dataset.pos=i;
   const name=make('div','entry-name',x.title);const bar=make('div','entry-header'),controls=make('div','entry-controls');
-  const control=(t,label,fn,off)=>{const e=button(t,'',fn);e.title=label;e.setAttribute('aria-label',label+'：'+x.title);e.disabled=!!off;return e;};
+  const control=(t,label,fn,off)=>{const e=button(t,'btn-glass',fn);e.title=label;e.setAttribute('aria-label',label+'：'+x.title);e.disabled=!!off;return e;};
   controls.append(control('↑','展品上移',()=>move(i,i-1),i===0),control('↓','展品下移',()=>move(i,i+1),i===items.length-1),
    control('×','移除展品',()=>removeEntry(i,x)));
   bar.append(name,controls);row.append(bar,make('div','entry-detail'),make('div','entry-brief'));setupDrag(row,{kind:'queue',id:x.uid,index:i});
@@ -1013,7 +1012,7 @@ function renderCards(){
  const guide=$('guides');guide.replaceChildren();
  for(const g of collections.filter(x=>inCollection(c,x.id))){const a=link(g.title+' · PDF',g.pdf,true);if(a)guide.append(a);}
  const grid=$('cards');
- const size=shelfSize(),count=Math.max(1,Math.ceil(items.length/size));
+ const size=30,count=Math.max(1,Math.ceil(items.length/size));
  shelfPage=Math.max(0,Math.min(shelfPage,count-1));
  const pager=$('shelf-pager');pager.replaceChildren();pager.hidden=count<2;
  function showPage(k){shelfPage=k;renderCards();$('exhibits').scrollIntoView({behavior:motionAllowed()?'smooth':'instant',block:'start'});}
@@ -1066,7 +1065,7 @@ function renderCards(){
 $('collection').addEventListener('change',categoryOptions);
 for(const k of ['query','collection','category','pages'])$(k).addEventListener(k==='query'?'input':'change',()=>{shelfPage=0;renderCards();});
 $('filters-clear').addEventListener('click',()=>{for(const k of ['query','collection','category','pages'])$(k).value='';categoryOptions();shelfPage=0;renderCards();});
-for(const query of ['(max-width: 420px)','(max-width: 910px)'])matchMedia(query).addEventListener('change',()=>{shelfPage=0;renderCards();});
+
 $('details').addEventListener('close',()=>{if(timer!==null)clearTimeout(timer);timer=null;detailToken++;detailPlayer?.destroy();detailPlayer=null;syncAllThumbs();syncSpotlight();});
 function openDetails(x,playExplicitly=false){
  const dlg=$('details'),body=$('detail-content');
