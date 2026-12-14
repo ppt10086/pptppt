@@ -2,8 +2,8 @@
 const $=id=>document.getElementById(id);
 const make=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!=null)n.textContent=t;return n;};
 const button=(label,cls,run)=>{const b=make('button',cls,label);b.type='button';b.addEventListener('click',run);return b;};
-function exhibitAction(icon,label,run){
- const control=button('',`icon-btn exhibit-action ${icon}`,run);
+function exhibitAction(icon,label,run,kind='exhibit-action'){
+ const control=button('',`icon-btn ${kind} ${icon}`,run);
  control.setAttribute('aria-label',label);
  const symbol=make('span','exhibit-action-symbol');symbol.setAttribute('aria-hidden','true');control.append(symbol);
  return control;
@@ -894,9 +894,12 @@ function renderBench(){
  items.forEach((x,i)=>{
   const row=make('div','entry');row.dataset.pos=i;
   const name=make('div','entry-name',x.title);const bar=make('div','entry-header'),controls=make('div','entry-controls');
-  const control=(t,label,fn,off)=>{const e=button(t,'btn-glass',fn);e.title=label;e.setAttribute('aria-label',label+'：'+x.title);e.disabled=!!off;return e;};
-  controls.append(control('↑','展品上移',()=>move(i,i-1),i===0),control('↓','展品下移',()=>move(i,i+1),i===items.length-1),
-   control('×','移除展品',()=>removeEntry(i,x)));
+  const control=(icon,label,fn,off)=>{
+   const e=exhibitAction(icon,label+'：'+x.title,fn,'bench-action');
+   e.title=label;e.disabled=!!off;return e;
+  };
+  controls.append(control('up','展品上移',()=>move(i,i-1),i===0),control('down','展品下移',()=>move(i,i+1),i===items.length-1),
+   control('remove','移除展品',()=>removeEntry(i,x)));
   bar.append(name,controls);row.append(bar,make('div','entry-detail'),make('div','entry-brief'));setupDrag(row,{kind:'queue',id:x.uid,index:i});
   const order=pageOrder(i,x);
   order.forEach((k,j)=>{
@@ -906,7 +909,7 @@ function renderBench(){
    if(order.length>1){
     setupDrag(el,{kind:'page',id:x.uid,group:i,pagePos:j});
     const keys=make('div','page-keys');
-    keys.append(control('↑','本页上移（原第 '+(k+1)+' 页）',()=>movePage(i,j,j-1),j===0),control('↓','本页下移（原第 '+(k+1)+' 页）',()=>movePage(i,j,j+1),j===order.length-1));
+    keys.append(control('up','本页上移（原第 '+(k+1)+' 页）',()=>movePage(i,j,j-1),j===0),control('down','本页下移（原第 '+(k+1)+' 页）',()=>movePage(i,j,j+1),j===order.length-1));
     el.append(keys);
    }
    row.append(el);
