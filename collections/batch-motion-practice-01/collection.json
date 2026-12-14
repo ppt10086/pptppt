@@ -1,0 +1,286 @@
+{
+  "id": "batch-motion-practice-01",
+  "title": "实用动效 · 第一辑",
+  "items": [
+    {
+      "id": "MP01",
+      "title": "里程碑路线图",
+      "en": "Milestone Roadmap",
+      "category": "项目汇报",
+      "summary": "用一条时间轴交代项目各节点、交付物与验收标准。",
+      "motion": "日期轴留在原位，游标推进；新节点的交付要求随后展开。",
+      "sourceStudy": "借鉴所列方法的原创设计，不是原视频复刻。网站视频选自此 PPTX 的 PowerPoint 原生导出。",
+      "layout": "16:9。独立可编辑对象，图文和状态按页组织。",
+      "layers": "版式及操作说明见制作指南。",
+      "implementation": "下载 PPTX 修改内容。同名对应对象和触发顺序见制作指南；不要用预览帧替代编辑对象。",
+      "slides": [
+        "collections/batch-motion-practice-01/MP01/frame-1.jpg",
+        "collections/batch-motion-practice-01/MP01/frame-2.jpg",
+        "collections/batch-motion-practice-01/MP01/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-01/MP01/frame-1.jpg",
+      "frames": [
+        {
+          "time": "0.18s",
+          "ms": 180,
+          "label": "实播片段 1",
+          "image": "collections/batch-motion-practice-01/MP01/frame-1.jpg"
+        },
+        {
+          "time": "1.87s",
+          "ms": 1870,
+          "label": "实播片段 2",
+          "image": "collections/batch-motion-practice-01/MP01/frame-2.jpg"
+        },
+        {
+          "time": "3.80s",
+          "ms": 3800,
+          "label": "实播片段 3",
+          "image": "collections/batch-motion-practice-01/MP01/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-01/MP01/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-01/MP01/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-01/MP01/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://www.bilibili.com/video/BV1NM4y1K7NP/?p=3&t=15"
+        }
+      ]
+    },
+    {
+      "id": "MP02",
+      "title": "方案对比",
+      "en": "Capacity Decision",
+      "category": "方案汇报",
+      "summary": "比较两个场地可否容纳 120 人，提炼推荐和余量。",
+      "motion": "先呈现 A、B 的容量，B 的 144 个座位随后移到推荐区。",
+      "sourceStudy": "借鉴所列方法的原创设计，不是原视频复刻。网站视频选自此 PPTX 的 PowerPoint 原生导出。",
+      "layout": "16:9。独立可编辑对象，图文和状态按页组织。",
+      "layers": "版式及操作说明见制作指南。",
+      "implementation": "下载 PPTX 修改内容。同名对应对象和触发顺序见制作指南；不要用预览帧替代编辑对象。",
+      "slides": [
+        "collections/batch-motion-practice-01/MP02/frame-1.jpg",
+        "collections/batch-motion-practice-01/MP02/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-01/MP02/frame-1.jpg",
+      "frames": [
+        {
+          "time": "0.55s",
+          "ms": 550,
+          "label": "实播片段 1",
+          "image": "collections/batch-motion-practice-01/MP02/frame-1.jpg"
+        },
+        {
+          "time": "2.14s",
+          "ms": 2140,
+          "label": "实播片段 2",
+          "image": "collections/batch-motion-practice-01/MP02/frame-2.jpg"
+        },
+        {
+          "time": "3.55s",
+          "ms": 3550,
+          "label": "实播片段 3",
+          "image": "collections/batch-motion-practice-01/MP02/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-01/MP02/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-01/MP02/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-01/MP02/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://vegaslide.com/animated-abstract-shadow-powerpoint-template/"
+        }
+      ]
+    },
+    {
+      "id": "MP03",
+      "title": "订单增量拆解",
+      "en": "Growth Decomposition",
+      "category": "数据汇报",
+      "summary": "把新增订单拆成首购与复购，说明哪一部分贡献更大。",
+      "motion": "将 +200 拆成 +80 与 +120，再聚焦复购带来的 60%。",
+      "sourceStudy": "借鉴所列方法的原创设计，不是原视频复刻。网站视频选自此 PPTX 的 PowerPoint 原生导出。",
+      "layout": "16:9。独立可编辑对象，图文和状态按页组织。",
+      "layers": "版式及操作说明见制作指南。",
+      "implementation": "下载 PPTX 修改内容。同名对应对象和触发顺序见制作指南；不要用预览帧替代编辑对象。",
+      "slides": [
+        "collections/batch-motion-practice-01/MP03/frame-1.jpg",
+        "collections/batch-motion-practice-01/MP03/frame-2.jpg",
+        "collections/batch-motion-practice-01/MP03/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-01/MP03/frame-1.jpg",
+      "frames": [
+        {
+          "time": "0.20s",
+          "ms": 200,
+          "label": "实播片段 1",
+          "image": "collections/batch-motion-practice-01/MP03/frame-1.jpg"
+        },
+        {
+          "time": "1.54s",
+          "ms": 1540,
+          "label": "实播片段 2",
+          "image": "collections/batch-motion-practice-01/MP03/frame-2.jpg"
+        },
+        {
+          "time": "3.72s",
+          "ms": 3720,
+          "label": "实播片段 3",
+          "image": "collections/batch-motion-practice-01/MP03/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-01/MP03/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-01/MP03/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-01/MP03/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://www.chartjs.org/docs/latest/samples/bar/stacked-groups.html"
+        }
+      ]
+    },
+    {
+      "id": "MP04",
+      "title": "跨团队交接",
+      "en": "Editorial Handoff",
+      "category": "流程讲解",
+      "summary": "用泳道图解释任务从采编到发布的责任人和放行条件。",
+      "motion": "任务卡移到授权核验处停住，解除阻塞后才继续发布。",
+      "sourceStudy": "借鉴所列方法的原创设计，不是原视频复刻。网站视频选自此 PPTX 的 PowerPoint 原生导出。",
+      "layout": "16:9。独立可编辑对象，图文和状态按页组织。",
+      "layers": "版式及操作说明见制作指南。",
+      "implementation": "下载 PPTX 修改内容。同名对应对象和触发顺序见制作指南；不要用预览帧替代编辑对象。",
+      "slides": [
+        "collections/batch-motion-practice-01/MP04/frame-1.jpg",
+        "collections/batch-motion-practice-01/MP04/frame-2.jpg",
+        "collections/batch-motion-practice-01/MP04/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-01/MP04/frame-1.jpg",
+      "frames": [
+        {
+          "time": "0.15s",
+          "ms": 150,
+          "label": "实播片段 1",
+          "image": "collections/batch-motion-practice-01/MP04/frame-1.jpg"
+        },
+        {
+          "time": "1.90s",
+          "ms": 1900,
+          "label": "实播片段 2",
+          "image": "collections/batch-motion-practice-01/MP04/frame-2.jpg"
+        },
+        {
+          "time": "3.77s",
+          "ms": 3770,
+          "label": "实播片段 3",
+          "image": "collections/batch-motion-practice-01/MP04/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-01/MP04/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-01/MP04/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-01/MP04/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://powerpointschool.com/free-workflow-template-for-powerpoint-and-google-slides/"
+        }
+      ]
+    },
+    {
+      "id": "MP05",
+      "title": "风险优先级",
+      "en": "Risk Prioritization",
+      "category": "风险汇报",
+      "summary": "按发生可能性和影响分优先级，并把风险与处置责任连起来。",
+      "motion": "从四象限聚焦拥堵风险，再出现量化后果与开闸方案。",
+      "sourceStudy": "借鉴所列方法的原创设计，不是原视频复刻。网站视频选自此 PPTX 的 PowerPoint 原生导出。",
+      "layout": "16:9。独立可编辑对象，图文和状态按页组织。",
+      "layers": "版式及操作说明见制作指南。",
+      "implementation": "下载 PPTX 修改内容。同名对应对象和触发顺序见制作指南；不要用预览帧替代编辑对象。",
+      "slides": [
+        "collections/batch-motion-practice-01/MP05/frame-1.jpg",
+        "collections/batch-motion-practice-01/MP05/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-01/MP05/frame-1.jpg",
+      "frames": [
+        {
+          "time": "0.18s",
+          "ms": 180,
+          "label": "实播片段 1",
+          "image": "collections/batch-motion-practice-01/MP05/frame-1.jpg"
+        },
+        {
+          "time": "1.53s",
+          "ms": 1530,
+          "label": "实播片段 2",
+          "image": "collections/batch-motion-practice-01/MP05/frame-2.jpg"
+        },
+        {
+          "time": "3.26s",
+          "ms": 3260,
+          "label": "实播片段 3",
+          "image": "collections/batch-motion-practice-01/MP05/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-01/MP05/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-01/MP05/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-01/MP05/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://mermaid.js.org/syntax/quadrantChart"
+        }
+      ]
+    },
+    {
+      "id": "MP06",
+      "title": "产品操作演示",
+      "en": "Interactive Product Demo",
+      "category": "产品演示",
+      "summary": "演示界面操作的前后状态；示例为定位停顿、删除、重播。",
+      "motion": "波形放大到 5–7 秒，删除后两段接合；可点击返回。",
+      "sourceStudy": "借鉴所列方法的原创设计，不是原视频复刻。网站视频选自此 PPTX 的 PowerPoint 原生导出。",
+      "layout": "16:9。独立可编辑对象，图文和状态按页组织。",
+      "layers": "版式及操作说明见制作指南。",
+      "implementation": "下载 PPTX 修改内容。同名对应对象和触发顺序见制作指南；不要用预览帧替代编辑对象。",
+      "slides": [
+        "collections/batch-motion-practice-01/MP06/frame-1.jpg",
+        "collections/batch-motion-practice-01/MP06/frame-2.jpg",
+        "collections/batch-motion-practice-01/MP06/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-01/MP06/frame-1.jpg",
+      "frames": [
+        {
+          "time": "0.18s",
+          "ms": 180,
+          "label": "实播片段 1",
+          "image": "collections/batch-motion-practice-01/MP06/frame-1.jpg"
+        },
+        {
+          "time": "1.71s",
+          "ms": 1710,
+          "label": "实播片段 2",
+          "image": "collections/batch-motion-practice-01/MP06/frame-2.jpg"
+        },
+        {
+          "time": "3.91s",
+          "ms": 3910,
+          "label": "实播片段 3",
+          "image": "collections/batch-motion-practice-01/MP06/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-01/MP06/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-01/MP06/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-01/MP06/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://support.microsoft.com/zh-cn/powerpoint/morph-transition-tips-and-tricks"
+        }
+      ]
+    }
+  ]
+}

@@ -11,8 +11,8 @@ function compile(m){
   rows.push(x.order+'. '+x.title+' → '+x.rebuildGuide);
   files.push([x.rebuildGuide,[
    '# '+x.title+' · 展品 '+x.order,'',
-   ...x.slides.map(s=>'- 输出第 '+s.order+' 页 ← 源第 '+s.originalPage+' 页：'+s.path),
-   '', '原版按源顺序播放，交付文件按工作台输出页序；不要去重。',
+   ...x.slides.map(s=>'- 参考第 '+s.order+' 页 ← 原参考第 '+s.originalPage+' 页：'+s.path),
+   '', '以上为预览图序，原稿实际页数及组装顺序以 agent/PLAN.json 为准。不要去重。',
    x.nativeVideo?'先开 '+x.nativeDeck+'；'+x.nativeVideo+' 是实际 PowerPoint 放映，操作细节见 '+x.nativeGuide+'。':'该展品只提供 JPEG 时间点叠化，非 PowerPoint 放映。用随附逐帧表和图层曲线还原。',
    '位置：'+fmt(x.layout),'图层：'+fmt(x.layers),'动效：'+fmt(x.motion),'制作做法：'+fmt(x.reproduction),'时序资料：'+x.motionSpecification,
    ...x.agentFiles.map(p=>'- '+p),'',
@@ -20,8 +20,8 @@ function compile(m){
   ].join('\n')+'\n']);
  }
  return [
- ['README.md',['# 幻灯片拼装工程','','人看：解压后双击 REFERENCE.html，无需联网。','制作 Agent：先看 START_HERE.md 和 MANIFEST.json，逐项打开 REBUILD.md；原生展品同时包含独立 PPTX、真实放映 MP4 和操作指南。','',...rows].join('\n')+'\n'],
- ['AI_BRIEF.md',['# '+m.projectName,'',m.brief||'保留原展品的构图与动作，正文与素材可替换。','', '按 MANIFEST 输出 '+m.slideCount+' 页；originalPage 指原始页，order 指拼装页。原生展品优先复用可编辑模板。工作台更换顺序后单独验证新相邻页之间的转场。保留用户指定内容和原生对象，不整页贴图。', '在目标 PowerPoint 中实际放映输出。对照 REFERENCE.html 对应实播时间与参考静帧，记录差异，未实测不标通过。旧展品 JPEG 叠化供布局参照，独立按 CSV / JSON 复刻并验收。','',...rows].join('\n')+'\n'],
+ ['README.md',['# 幻灯片拼装工程','','人看：解压后双击 REFERENCE.html，无需联网。','制作 Agent：先看 START_HERE.md 和 agent/PLAN.json，逐项打开 REBUILD.md；原生展品同时包含独立 PPTX、真实放映 MP4 和操作指南。','',...rows].join('\n')+'\n'],
+ ['AI_BRIEF.md',['# '+m.projectName,'',m.outline,m.brief||'保留原展品的构图与动作，正文与素材可替换。','', '按 PLAN.json 装配原生底稿，MANIFEST 记录 '+m.slideCount+' 张预览；originalPage 指原参考图，order 指拼装图序。原生展品优先复用可编辑模板。工作台更换顺序后单独验证新相邻页之间的转场。保留用户指定内容和原生对象，不整页贴图。', '在目标 PowerPoint 中实际放映输出。对照 REFERENCE.html 对应实播时间与参考静帧，记录差异，未实测不标通过。旧展品 JPEG 叠化供布局参照，独立按 CSV / JSON 复刻并验收。','',...rows].join('\n')+'\n'],
  ...files];
 }
 window.ExportBrief=Object.freeze({compile});

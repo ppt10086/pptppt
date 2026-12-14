@@ -115,7 +115,7 @@ function viewer(){
    const pic=image(s.path);if(!pic)continue;
    const button=document.createElement('button');button.type='button';button.className='sheet';button.setAttribute('aria-pressed','false');
    const img=document.createElement('img');img.src=pic;img.alt='';
-   const label=document.createElement('span');label.textContent='第 '+(s.order??j+1)+' 页 · 原第 '+(s.originalPage??j+1)+' 页';
+   const label=document.createElement('span');label.textContent='参考图 '+(s.order??j+1)+' · 原图 '+(s.originalPage??j+1);
    button.append(img,label);list.append(button);
    button.onclick=()=>{current?.pause();motion.hidden=true;still.src=pic;still.alt=label.textContent;still.hidden=false;back.hidden=false;
     for(const row of list.children)row.setAttribute('aria-pressed',String(row===button));};

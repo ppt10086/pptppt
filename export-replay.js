@@ -18,9 +18,9 @@ async function bundle(manifest,readText){
  };
  const intro=[
   '# 从原展品到可编辑 PPT｜'+manifest.projectName,'',
-  '1. 解压。以 MANIFEST.json 为装配顺序，按原页编号核对素材。同一展品重复选入时分别保留。按新页序拼装后，单独验收新连页边界。',
+  '1. 优先读 agent/BRIEF.md 和 agent/PLAN.json。执行 python agent/build.py 生成原生底稿。原稿 '+manifest.nativePageCount+' 页，参考 '+manifest.slideCount+' 张。MANIFEST 与 REPLAY 记录工作台参考画面顺序，同一展品重复选入时分别保留。',
   '2. 双击 REFERENCE.html。标为「PowerPoint 实播」的是已经收录的放映 MP4，优先打开与它同目录的模板 PPTX 和制作指南，保留原生对象以及独立的文字、形状和动画。不要把静帧或视频铺满作为 PPT 页面。',
-  '3. 旧展品的 JPEG 叠化只演示已确认关键静帧，时间点保留；不把它当作每一帧的 PowerPoint 真值。重做时以 01-POWERPOINT.md、01-LAYOUT-MOTION.json 和 01-FRAMES.csv 为准。',
+  '3. 静帧展品的 JPEG 叠化只演示已确认关键静帧，时间点保留；不把它当作每一帧的 PowerPoint 真值。重做时以 01-POWERPOINT.md、01-LAYOUT-MOTION.json 和 01-FRAMES.csv 为准。',
   '4. 如需基线采样，用下列命令在已安装 Python 和 Playwright 的环境运行。REFERENCE.html 本身离线打开。',
   '```','python -m pip install -r replay/requirements.txt','python -m playwright install chromium','python replay/replay.py capture','```',
   '5. 在实际 PowerPoint 中放映并独立取样，按 reference/report.json 的编号保存到 candidate/；用 python replay/replay.py compare 对照像素。逐项记录页号、时间码、遮罩、几何、字幕、节奏和差异修复。不以网页播放器替代 PPTX 放映验收，不把换文案后的像素差异混同为动画失败。',

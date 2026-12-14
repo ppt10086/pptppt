@@ -1,0 +1,268 @@
+{
+  "id": "batch-motion-practice-03",
+  "title": "实用动效 · 第三辑",
+  "items": [
+    {
+      "id": "MP13",
+      "title": "调研排程",
+      "en": "Critical Path",
+      "category": "项目汇报",
+      "summary": "把资源投到能真正缩短交付时间的任务。",
+      "motion": "先缩短不在关键路径的一组，总工期仍是 6 天；缩短转写组后，合稿闸左移，总工期改为 5 天。",
+      "sourceStudy": "原创实用模板。预览取自同一文件的 PowerPoint 原生导出。",
+      "layout": "16:9；使用前后状态说明同一问题。",
+      "layers": "原生可编辑对象和按需裁切的图片，可替换。",
+      "implementation": "下载原版在 PowerPoint 中改文字、数据或图形，按制作说明保留匹配对象。",
+      "slides": [
+        "collections/batch-motion-practice-03/MP13/frame-1.jpg",
+        "collections/batch-motion-practice-03/MP13/frame-2.jpg",
+        "collections/batch-motion-practice-03/MP13/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-03/MP13/frame-1.jpg",
+      "frames": [
+        {
+          "time": "开始",
+          "label": "开始",
+          "image": "collections/batch-motion-practice-03/MP13/frame-1.jpg"
+        },
+        {
+          "time": "过渡或中间状态",
+          "label": "过渡或中间状态",
+          "image": "collections/batch-motion-practice-03/MP13/frame-2.jpg"
+        },
+        {
+          "time": "完成",
+          "label": "完成",
+          "image": "collections/batch-motion-practice-03/MP13/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-03/MP13/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-03/MP13/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-03/MP13/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://support.microsoft.com/en-us/project/manage-your-project-s-critical-path"
+        }
+      ]
+    },
+    {
+      "id": "MP14",
+      "title": "海报送印",
+      "en": "Print Deadline",
+      "category": "项目汇报",
+      "summary": "从印刷截稿时间倒推初稿交接点。",
+      "motion": "12 分钟校对时段整体前移，不改变时长；完稿从 17:02 提前到 16:52。",
+      "sourceStudy": "原创实用模板。预览取自同一文件的 PowerPoint 原生导出。",
+      "layout": "16:9；使用前后状态说明同一问题。",
+      "layers": "原生可编辑对象和按需裁切的图片，可替换。",
+      "implementation": "下载原版在 PowerPoint 中改文字、数据或图形，按制作说明保留匹配对象。",
+      "slides": [
+        "collections/batch-motion-practice-03/MP14/frame-1.jpg",
+        "collections/batch-motion-practice-03/MP14/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-03/MP14/frame-1.jpg",
+      "frames": [
+        {
+          "time": "开始",
+          "label": "开始",
+          "image": "collections/batch-motion-practice-03/MP14/frame-1.jpg"
+        },
+        {
+          "time": "过渡或中间状态",
+          "label": "过渡或中间状态",
+          "image": "collections/batch-motion-practice-03/MP14/frame-2.jpg"
+        },
+        {
+          "time": "完成",
+          "label": "完成",
+          "image": "collections/batch-motion-practice-03/MP14/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-03/MP14/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-03/MP14/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-03/MP14/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://support.microsoft.com/en-us/powerpoint/morph-transition-tips-and-tricks"
+        }
+      ]
+    },
+    {
+      "id": "MP15",
+      "title": "校刊封面投票",
+      "en": "Cover Vote Recount",
+      "category": "数据汇报",
+      "summary": "展示复核如何改变名次，解释为何换用新封面。",
+      "motion": "三张封面先上下错开，按复核后的票数换位，最后突出获选封面。",
+      "sourceStudy": "原创实用模板。预览取自同一文件的 PowerPoint 原生导出。",
+      "layout": "16:9；使用前后状态说明同一问题。",
+      "layers": "原生可编辑对象和按需裁切的图片，可替换。",
+      "implementation": "下载原版在 PowerPoint 中改文字、数据或图形，按制作说明保留匹配对象。",
+      "slides": [
+        "collections/batch-motion-practice-03/MP15/frame-1.jpg",
+        "collections/batch-motion-practice-03/MP15/frame-2.jpg",
+        "collections/batch-motion-practice-03/MP15/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-03/MP15/frame-1.jpg",
+      "frames": [
+        {
+          "time": "开始",
+          "label": "开始",
+          "image": "collections/batch-motion-practice-03/MP15/frame-1.jpg"
+        },
+        {
+          "time": "过渡或中间状态",
+          "label": "过渡或中间状态",
+          "image": "collections/batch-motion-practice-03/MP15/frame-2.jpg"
+        },
+        {
+          "time": "完成",
+          "label": "完成",
+          "image": "collections/batch-motion-practice-03/MP15/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-03/MP15/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-03/MP15/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-03/MP15/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://support.microsoft.com/en-us/powerpoint/morph-transition-tips-and-tricks"
+        }
+      ]
+    },
+    {
+      "id": "MP16",
+      "title": "版画工作坊",
+      "en": "Workshop Reconfiguration",
+      "category": "场地导览",
+      "summary": "让参与者提前知道同一场地如何从印版切换到拼画。",
+      "motion": "两张红色工作台沿相反方向移动，把中间的 9 平方米腾出来。",
+      "sourceStudy": "原创实用模板。预览取自同一文件的 PowerPoint 原生导出。",
+      "layout": "16:9；使用前后状态说明同一问题。",
+      "layers": "原生可编辑对象和按需裁切的图片，可替换。",
+      "implementation": "下载原版在 PowerPoint 中改文字、数据或图形，按制作说明保留匹配对象。",
+      "slides": [
+        "collections/batch-motion-practice-03/MP16/frame-1.jpg",
+        "collections/batch-motion-practice-03/MP16/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-03/MP16/frame-1.jpg",
+      "frames": [
+        {
+          "time": "开始",
+          "label": "开始",
+          "image": "collections/batch-motion-practice-03/MP16/frame-1.jpg"
+        },
+        {
+          "time": "过渡或中间状态",
+          "label": "过渡或中间状态",
+          "image": "collections/batch-motion-practice-03/MP16/frame-2.jpg"
+        },
+        {
+          "time": "完成",
+          "label": "完成",
+          "image": "collections/batch-motion-practice-03/MP16/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-03/MP16/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-03/MP16/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-03/MP16/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://support.microsoft.com/zh-cn/powerpoint/morph-transition-tips-and-tricks"
+        }
+      ]
+    },
+    {
+      "id": "MP17",
+      "title": "五句访谈怎么归类",
+      "en": "Interview Synthesis",
+      "category": "调研汇报",
+      "summary": "把访谈原话归成主题，同时保留少见但重要的反馈。",
+      "motion": "有代号的引文移入两个组；只有一人提到的过敏问题单独放大。所有示例访谈均为虚构。",
+      "sourceStudy": "原创实用模板。预览取自同一文件的 PowerPoint 原生导出。",
+      "layout": "16:9；使用前后状态说明同一问题。",
+      "layers": "原生可编辑对象和按需裁切的图片，可替换。",
+      "implementation": "下载原版在 PowerPoint 中改文字、数据或图形，按制作说明保留匹配对象。",
+      "slides": [
+        "collections/batch-motion-practice-03/MP17/frame-1.jpg",
+        "collections/batch-motion-practice-03/MP17/frame-2.jpg",
+        "collections/batch-motion-practice-03/MP17/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-03/MP17/frame-1.jpg",
+      "frames": [
+        {
+          "time": "开始",
+          "label": "开始",
+          "image": "collections/batch-motion-practice-03/MP17/frame-1.jpg"
+        },
+        {
+          "time": "过渡或中间状态",
+          "label": "过渡或中间状态",
+          "image": "collections/batch-motion-practice-03/MP17/frame-2.jpg"
+        },
+        {
+          "time": "完成",
+          "label": "完成",
+          "image": "collections/batch-motion-practice-03/MP17/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-03/MP17/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-03/MP17/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-03/MP17/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session"
+        }
+      ]
+    },
+    {
+      "id": "MP18",
+      "title": "回响 · 双色套印",
+      "en": "Two-Color Registration",
+      "category": "设计讲解",
+      "summary": "解释套印偏移，或展示两个可编辑文字色版的校准过程。",
+      "motion": "字层先分开，露出错位关系，再合拢并抵消重影。",
+      "sourceStudy": "原创实用模板。预览取自同一文件的 PowerPoint 原生导出。",
+      "layout": "16:9；使用前后状态说明同一问题。",
+      "layers": "原生可编辑对象和按需裁切的图片，可替换。",
+      "implementation": "下载原版在 PowerPoint 中改文字、数据或图形，按制作说明保留匹配对象。",
+      "slides": [
+        "collections/batch-motion-practice-03/MP18/frame-1.jpg",
+        "collections/batch-motion-practice-03/MP18/frame-2.jpg",
+        "collections/batch-motion-practice-03/MP18/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-03/MP18/frame-1.jpg",
+      "frames": [
+        {
+          "time": "开始",
+          "label": "开始",
+          "image": "collections/batch-motion-practice-03/MP18/frame-1.jpg"
+        },
+        {
+          "time": "过渡或中间状态",
+          "label": "过渡或中间状态",
+          "image": "collections/batch-motion-practice-03/MP18/frame-2.jpg"
+        },
+        {
+          "time": "完成",
+          "label": "完成",
+          "image": "collections/batch-motion-practice-03/MP18/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-03/MP18/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-03/MP18/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-03/MP18/guide.md",
+      "sources": [
+        {
+          "title": "设计方法参考",
+          "url": "https://support.microsoft.com/zh-cn/powerpoint/morph-transition-tips-and-tricks"
+        }
+      ]
+    }
+  ]
+}

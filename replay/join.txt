@@ -1,0 +1,21 @@
+$ErrorActionPreference='Stop'
+$dir=Join-Path (Split-Path $PSScriptRoot -Parent) 'assembled'
+$parts=@(Get-ChildItem -LiteralPath $dir -Filter '???.pptx' | Where-Object {$_.Name -match '^\d{3}\.pptx$'} | Sort-Object Name)
+$target=Join-Path $dir 'Editable.pptx'
+if(Test-Path -LiteralPath $target){throw 'Save the previous Editable.pptx before joining.'}
+$pp=New-Object -ComObject PowerPoint.Application
+$deck=$pp.Presentations.Open($parts[0].FullName,-1,0,0)
+try{
+ $total=$deck.Slides.Count
+ foreach($next in ($parts | Select-Object -Skip 1)){
+  $src=$pp.Presentations.Open($next.FullName,-1,0,0)
+  try{
+   if([math]::Abs($src.PageSetup.SlideWidth-$deck.PageSetup.SlideWidth) -gt 0.1 -or [math]::Abs($src.PageSetup.SlideHeight-$deck.PageSetup.SlideHeight) -gt 0.1){throw 'Slide sizes differ. Use the individual native files and check scaling.'}
+   $total+=$src.Slides.Count
+  }finally{$src.Close()}
+  $null=$deck.Slides.InsertFromFile($next.FullName,$deck.Slides.Count)
+ }
+ if($deck.Slides.Count -ne $total){throw 'Slide count mismatch'}
+ $deck.SaveAs($target,24)
+ Write-Output $target
+}finally{$deck.Close()}

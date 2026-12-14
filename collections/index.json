@@ -1,8 +1,11 @@
 {
   "schema": "museum-reviewed-v1",
   "collections": [
-    "collections/batch-001/collection.json"
+    "collections/batch-001/collection.json",
+    "collections/batch-motion-practice-01/collection.json",
+    "collections/batch-motion-practice-02/collection.json",
+    "collections/batch-motion-practice-03/collection.json"
   ],
   "archivedCount": 63,
-  "approvedCount": 1
+  "approvedCount": 19
 }

@@ -1,0 +1,267 @@
+{
+  "id": "batch-motion-practice-02",
+  "title": "实用动效 · 第二辑",
+  "items": [
+    {
+      "id": "MP07",
+      "title": "预算瀑布图",
+      "en": "Budget Waterfall",
+      "category": "预算汇报",
+      "summary": "交代预算为何出现缺口，比较换场地后的结余。",
+      "motion": "焦点框收窄到省下的 1,500 元，再移到新的 600 元结余。",
+      "sourceStudy": "方法参考下的原创模板，非视频逐帧复刻。预览为同一 PPTX 的 PowerPoint 原生导出片段。",
+      "layout": "16:9，围绕同一信息或对象跨页展开。",
+      "layers": "主体以 PowerPoint 原生可编辑对象组织。图片和数据的更换方法见说明。",
+      "implementation": "先建可编辑的预算工作簿；绘制原生瀑布图，保留同一量尺；加可移动的焦点框，突出换场差额。详见制作说明。",
+      "slides": [
+        "collections/batch-motion-practice-02/MP07/frame-1.jpg",
+        "collections/batch-motion-practice-02/MP07/frame-2.jpg",
+        "collections/batch-motion-practice-02/MP07/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-02/MP07/frame-1.jpg",
+      "frames": [
+        {
+          "time": "起始状态",
+          "label": "起始状态",
+          "image": "collections/batch-motion-practice-02/MP07/frame-1.jpg"
+        },
+        {
+          "time": "动效过程",
+          "label": "动效过程",
+          "image": "collections/batch-motion-practice-02/MP07/frame-2.jpg"
+        },
+        {
+          "time": "完成状态",
+          "label": "完成状态",
+          "image": "collections/batch-motion-practice-02/MP07/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-02/MP07/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-02/MP07/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-02/MP07/guide.md",
+      "sources": [
+        {
+          "title": "设计方法或素材来源",
+          "url": "https://support.microsoft.com/en-us/office/create-a-waterfall-chart-8de1ece4-ff21-4d37-acd7-546f5527f185"
+        }
+      ]
+    },
+    {
+      "id": "MP08",
+      "title": "照片证据放大",
+      "en": "Photo Evidence Zoom",
+      "category": "证据讲解",
+      "summary": "汇报时先交代证据的位置，再放大细节辨认。",
+      "motion": "同一亮点始终在圆心，放大后仍知道它来自哪里。",
+      "sourceStudy": "方法参考下的原创模板，非视频逐帧复刻。预览为同一 PPTX 的 PowerPoint 原生导出片段。 照片：Courtesy NASA/JPL-Caltech.",
+      "layout": "16:9，围绕同一信息或对象跨页展开。",
+      "layers": "主体以 PowerPoint 原生可编辑对象组织。图片和数据的更换方法见说明。",
+      "implementation": "在原始照片上锁定同一个光点；加独立圆圈、引线和文字标注；保住圆心，裁剪放大 8 倍。详见制作说明。",
+      "slides": [
+        "collections/batch-motion-practice-02/MP08/frame-1.jpg",
+        "collections/batch-motion-practice-02/MP08/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-02/MP08/frame-1.jpg",
+      "frames": [
+        {
+          "time": "起始状态",
+          "label": "起始状态",
+          "image": "collections/batch-motion-practice-02/MP08/frame-1.jpg"
+        },
+        {
+          "time": "动效过程",
+          "label": "动效过程",
+          "image": "collections/batch-motion-practice-02/MP08/frame-2.jpg"
+        },
+        {
+          "time": "完成状态",
+          "label": "完成状态",
+          "image": "collections/batch-motion-practice-02/MP08/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-02/MP08/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-02/MP08/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-02/MP08/guide.md",
+      "sources": [
+        {
+          "title": "设计方法或素材来源 照片：Courtesy NASA/JPL-Caltech.",
+          "url": "https://www.jpl.nasa.gov/images/pia23645-pale-blue-dot-revisited/"
+        }
+      ]
+    },
+    {
+      "id": "MP09",
+      "title": "末班车答辩",
+      "en": "Shuttle Service Q&A",
+      "category": "答辩汇报",
+      "summary": "在建议页被追问时，现场跳到对应数据，再返回原结论。",
+      "motion": "把证据分支展开，讲完回到原来的决策页。",
+      "sourceStudy": "方法参考下的原创模板，非视频逐帧复刻。预览为同一 PPTX 的 PowerPoint 原生导出片段。",
+      "layout": "16:9，围绕同一信息或对象跨页展开。",
+      "layers": "主体以 PowerPoint 原生可编辑对象组织。图片和数据的更换方法见说明。",
+      "implementation": "把建议页拆成两条证据入口；用可编辑表格呈现客流明细；接上成本明细和返回建议页的链接。详见制作说明。",
+      "slides": [
+        "collections/batch-motion-practice-02/MP09/frame-1.jpg",
+        "collections/batch-motion-practice-02/MP09/frame-2.jpg",
+        "collections/batch-motion-practice-02/MP09/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-02/MP09/frame-1.jpg",
+      "frames": [
+        {
+          "time": "起始状态",
+          "label": "起始状态",
+          "image": "collections/batch-motion-practice-02/MP09/frame-1.jpg"
+        },
+        {
+          "time": "动效过程",
+          "label": "动效过程",
+          "image": "collections/batch-motion-practice-02/MP09/frame-2.jpg"
+        },
+        {
+          "time": "完成状态",
+          "label": "完成状态",
+          "image": "collections/batch-motion-practice-02/MP09/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-02/MP09/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-02/MP09/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-02/MP09/guide.md",
+      "sources": [
+        {
+          "title": "设计方法或素材来源",
+          "url": "https://support.microsoft.com/en-us/powerpoint/add-a-hyperlink-to-a-slide"
+        }
+      ]
+    },
+    {
+      "id": "MP10",
+      "title": "双路线导览",
+      "en": "Two-Route Guide",
+      "category": "场地导览",
+      "summary": "用一张地图比较庭院捷径与连廊电梯路线。",
+      "motion": "路线切换时地标不动，观众能立即看到绕行和停靠的差别。",
+      "sourceStudy": "方法参考下的原创模板，非视频逐帧复刻。预览为同一 PPTX 的 PowerPoint 原生导出片段。",
+      "layout": "16:9，围绕同一信息或对象跨页展开。",
+      "layers": "主体以 PowerPoint 原生可编辑对象组织。图片和数据的更换方法见说明。",
+      "implementation": "先固定起终点和公共地标；把两条路线和停靠站分层；连接两个方案，标出耗时与通行条件。详见制作说明。",
+      "slides": [
+        "collections/batch-motion-practice-02/MP10/frame-1.jpg",
+        "collections/batch-motion-practice-02/MP10/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-02/MP10/frame-1.jpg",
+      "frames": [
+        {
+          "time": "起始状态",
+          "label": "起始状态",
+          "image": "collections/batch-motion-practice-02/MP10/frame-1.jpg"
+        },
+        {
+          "time": "动效过程",
+          "label": "动效过程",
+          "image": "collections/batch-motion-practice-02/MP10/frame-2.jpg"
+        },
+        {
+          "time": "完成状态",
+          "label": "完成状态",
+          "image": "collections/batch-motion-practice-02/MP10/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-02/MP10/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-02/MP10/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-02/MP10/guide.md",
+      "sources": [
+        {
+          "title": "设计方法或素材来源",
+          "url": "https://github.com/hed0rah/tunnelmap"
+        }
+      ]
+    },
+    {
+      "id": "MP11",
+      "title": "服务时限调整",
+      "en": "Service Deadline Analysis",
+      "category": "数据汇报",
+      "summary": "评估缩短办结时限会增加多少超时件。",
+      "motion": "时限从 4 天收紧到 3 天，新增 14 件超时；不是办得更慢。",
+      "sourceStudy": "方法参考下的原创模板，非视频逐帧复刻。预览为同一 PPTX 的 PowerPoint 原生导出片段。",
+      "layout": "16:9，围绕同一信息或对象跨页展开。",
+      "layers": "主体以 PowerPoint 原生可编辑对象组织。图片和数据的更换方法见说明。",
+      "implementation": "建立原生可编辑分布图；叠加当前线与目标线；拆开原有超时和新增超时。详见制作说明。",
+      "slides": [
+        "collections/batch-motion-practice-02/MP11/frame-1.jpg",
+        "collections/batch-motion-practice-02/MP11/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-02/MP11/frame-1.jpg",
+      "frames": [
+        {
+          "time": "起始状态",
+          "label": "起始状态",
+          "image": "collections/batch-motion-practice-02/MP11/frame-1.jpg"
+        },
+        {
+          "time": "动效过程",
+          "label": "动效过程",
+          "image": "collections/batch-motion-practice-02/MP11/frame-2.jpg"
+        },
+        {
+          "time": "完成状态",
+          "label": "完成状态",
+          "image": "collections/batch-motion-practice-02/MP11/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-02/MP11/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-02/MP11/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-02/MP11/guide.md",
+      "sources": [
+        {
+          "title": "设计方法或素材来源",
+          "url": "https://support.microsoft.com/en-us/powerpoint/morph-transition-tips-and-tricks"
+        }
+      ]
+    },
+    {
+      "id": "MP12",
+      "title": "通知变海报",
+      "en": "Notice to Poster",
+      "category": "活动传播",
+      "summary": "把长通知改成观众扫一眼就能找到关键信息的活动海报。",
+      "motion": "同一组文字重新排布，时间和地点从文末移到视线入口。",
+      "sourceStudy": "方法参考下的原创模板，非视频逐帧复刻。预览为同一 PPTX 的 PowerPoint 原生导出片段。",
+      "layout": "16:9，围绕同一信息或对象跨页展开。",
+      "layers": "主体以 PowerPoint 原生可编辑对象组织。图片和数据的更换方法见说明。",
+      "implementation": "先确定活动标题的阅读位置；排入正文、受众与报名字段；加日期色块并重排关键信息。详见制作说明。",
+      "slides": [
+        "collections/batch-motion-practice-02/MP12/frame-1.jpg",
+        "collections/batch-motion-practice-02/MP12/frame-2.jpg",
+        "collections/batch-motion-practice-02/MP12/frame-3.jpg"
+      ],
+      "poster": "collections/batch-motion-practice-02/MP12/frame-1.jpg",
+      "frames": [
+        {
+          "time": "起始状态",
+          "label": "起始状态",
+          "image": "collections/batch-motion-practice-02/MP12/frame-1.jpg"
+        },
+        {
+          "time": "动效过程",
+          "label": "动效过程",
+          "image": "collections/batch-motion-practice-02/MP12/frame-2.jpg"
+        },
+        {
+          "time": "完成状态",
+          "label": "完成状态",
+          "image": "collections/batch-motion-practice-02/MP12/frame-3.jpg"
+        }
+      ],
+      "nativeDeck": "collections/batch-motion-practice-02/MP12/template.pptx",
+      "nativeVideo": "collections/batch-motion-practice-02/MP12/preview.mp4",
+      "nativeGuide": "collections/batch-motion-practice-02/MP12/guide.md",
+      "sources": [
+        {
+          "title": "设计方法或素材来源",
+          "url": "https://support.microsoft.com/en-us/powerpoint/morph-transition-tips-and-tricks"
+        }
+      ]
+    }
+  ]
+}
