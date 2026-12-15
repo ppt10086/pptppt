@@ -399,3 +399,14 @@ button,input,select,textarea{font-family:var(--sans)}
  #details .exhibit-action{width:34px;height:34px}
  .download-options{bottom:-42px}
 }
+.method-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.method-head :is(a,span){font:500 13px/1.6 var(--sans)}
+.method-head a{color:var(--red);text-underline-offset:4px}
+.detail-method ol{margin:6px 0 0;padding:0 0 0 1.8em;font:400 15px/1.75 var(--sans);overflow-wrap:anywhere}
+.detail-method li{padding-left:.45em;margin-bottom:.58em}
+.detail-method li::marker{font:500 .92em var(--sans);color:var(--red);content:counter(list-item,decimal-leading-zero)}
+.detail-method .method-check{margin:14px 0 0;padding-left:.9em;border-left:2px solid #aa593b55;font-size:14px}
+@media(max-width:720px){
+ .detail-method ol{font-size:14px;padding-left:1.55em}
+ .method-head a{padding-block:5px}
+}

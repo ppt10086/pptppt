@@ -60,7 +60,7 @@ window.AgentKit=(()=>{
   });
   return {sizeEMU,slides};
  }
- const prompt='解压工程，先读 START_HERE.md 和 agent/PLAN.json。按短大纲改写内容，逐件复用原生 PPTX。按 agent/CONTENT.json 的对象编号填写 replacement，用 python agent/build.py 装配。确保图形、字级、裁切、层级、动画和分镜与模板一致。保留可编辑性，在桌面 PowerPoint 实播，逐一核验关键时刻、跨页衔接和换内容后的复用。交付 PPTX、MP4 和差异记录。';
+ const prompt='解压工程，先读 START_HERE.md 和 agent/PLAN.json。逐件读 agent/BRIEF.md 的复刻方式和对应 REBUILD.md，按短大纲改写内容，逐件复用原生 PPTX。按 agent/CONTENT.json 的对象编号填写 replacement，用 python agent/build.py 装配。确保图形、字级、裁切、层级、动画和分镜与模板一致。保留可编辑性，在桌面 PowerPoint 实播，逐一核验关键时刻、跨页衔接和换内容后的复用。交付 PPTX、MP4 和差异记录。';
  // The public snapshot contains all original decks and their verified digests.
  function makePlan(blocks,outline,registry,verified){
  if(!blocks.length||blocks.length>100||typeof outline!=='string'||outline.length>4000)throw Error('请选择展品并核对大纲长度');
@@ -117,7 +117,10 @@ window.AgentKit=(()=>{
   for(const [i,u] of plan.units.entries()){
    const x=manifest.items[i],info=cache.get(x.nativeDeck);
    Object.assign(u,{deck:x.nativeDeck,recording:x.nativeVideo,guide:x.nativeGuide,source:x.sources,reference:x.folder+'/SPEC.json'});
-   guide.push('## '+u.instance+' · '+u.title,'',...u.notes,'');
+   u.recipe=x.recipe;
+   guide.push('## '+u.instance+' · '+u.title,'',...u.notes,'',
+    '### 复刻方式 · '+x.recipe.origin,'',x.recipe.label+(x.recipe.url?' '+x.recipe.url:''),'',
+    ...x.recipe.steps.map((step,j)=>(j+1)+'. '+step),'',x.recipe.check,'');
    if(!info)continue;
    u.sha256=info.sha256;u.objectMap=x.folder+'/OBJECTS.json';
    output.push([u.objectMap,json(info)]);

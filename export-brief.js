@@ -14,7 +14,8 @@ function compile(m){
    ...x.slides.map(s=>'- 参考第 '+s.order+' 页 ← 原参考第 '+s.originalPage+' 页：'+s.path),
    '', '以上为预览图序，原稿实际页数及组装顺序以 agent/PLAN.json 为准。不要去重。',
    x.nativeVideo?'先开 '+x.nativeDeck+'；'+x.nativeVideo+' 是实际 PowerPoint 放映，操作细节见 '+x.nativeGuide+'。':'该展品只提供 JPEG 时间点叠化，非 PowerPoint 放映。用随附逐帧表和图层曲线还原。',
-   '位置：'+fmt(x.layout),'图层：'+fmt(x.layers),'动效：'+fmt(x.motion),'制作做法：'+fmt(x.reproduction),'时序资料：'+x.motionSpecification,
+   '位置：'+fmt(x.layout),'图层：'+fmt(x.layers),'动效：'+fmt(x.motion),'','## 复刻方式 · '+x.recipe.origin,'',x.recipe.label+(x.recipe.url?' '+x.recipe.url:''),'',
+   ...x.recipe.steps.map((step,i)=>(i+1)+'. '+step),'',x.recipe.check,'','## 原稿资料','',fmt(x.reproduction),'时序资料：'+x.motionSpecification,
    ...x.agentFiles.map(p=>'- '+p),'',
    '对照开场、中段、收尾和连页边界，验证方向、起止时刻、位置、比例、层序、遮罩和正文编辑性。不要拿整页图或视频充当候选 PPT 页。'
   ].join('\n')+'\n']);
