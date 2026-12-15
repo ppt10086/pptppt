@@ -69,7 +69,7 @@ $('copy-task').addEventListener('click',async()=>{
 });
 const base=new URL('./',location.href);
 const key='museum-workbench:v1';
-let collections=[],byId=new Map(),releases=new Map(),saved={},drag=null,timer=null,detailToken=0,busy=false,skipped=0;
+let collections=[],byId=new Map(),releases=new Map(),saved={},drag=null,busy=false,skipped=0;
 try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
 let queue=Array.isArray(saved.queue)?saved.queue.filter(x=>typeof x==='string').slice(0,100):[];
 let pageOrders=Array.isArray(saved.pageOrders)?saved.pageOrders.slice(0,queue.length):[];
@@ -1069,76 +1069,178 @@ $('collection').addEventListener('change',categoryOptions);
 for(const k of ['query','collection','category','pages'])$(k).addEventListener(k==='query'?'input':'change',()=>{shelfPage=0;renderCards();});
 $('filters-clear').addEventListener('click',()=>{for(const k of ['query','collection','category','pages'])$(k).value='';categoryOptions();shelfPage=0;renderCards();});
 
-$('details').addEventListener('close',()=>{if(timer!==null)clearTimeout(timer);timer=null;detailToken++;detailPlayer?.destroy();detailPlayer=null;syncAllThumbs();syncSpotlight();});
+// Concise exhibit captions for the dialog only. Exported instructions stay with the original deck.
+const exhibitMethods = {
+ "S04": "以书脊为中线排好每组跨页，复制底版换图文，再给相邻页套用同向的双页卷曲切换，翻页时间设为 1.24 秒。",
+ "S07": "将画卷置于纸张背景和两根卷轴之间。让两轴从中线等速向外移，画面沿轴杆逐渐显露，展开后再带入题字。",
+ "S09": "复制同一张湖景图，在各页调整裁剪位置，让山脊和湖面依次进入取景框。保持标题位置不动，用平滑切换衔接画面。",
+ "S10": "先把主体放在右侧的最终位置，再在起始页缩小并移开主体。让它在放大时回到原位，左侧留给正文。",
+ "S11": "固定圆形照片和标题，在照片外分段画弧。让弧段共用一个旋转中心，错开起始角度，循环旋转形成拖尾。",
+ "S12": "将年份、数值与柱形一一对应。每步从右端长出新柱，同时向左收拢旧柱，让年份跟着柱形移动。",
+ "S13": "在同一圆心叠放几道浅色圆环，分别设置放大和淡出，错开启动时间循环播放。文字和渐变底色保持不动。",
+ "S15": "先移动菜单选中色块，再把青色侧栏缩回左边，将标志移至右上角，最后按顺序显示三组设备。",
+ "S16": "将斜带分层排列，先柔和擦入并停顿，再调整各条色带的交叠位置，最后过渡到暖色画面。",
+ "S24": "在同一页里分别给手机框、正文和下一节内容设置连续的移动路径。前一组减速时接入后一组，让画面不停顿。",
+ "S25": "复制页面，把六边形图窗和外环绕同一中心逆时针旋转 60°。保持章号直立并交替淡入淡出，同时将右栏文字向上移。",
+ "S26": "固定时间轴和上下版面，淡出旧月份，从右侧移入新月份。将两组节点分别从两端滑向对应刻度。",
+ "S27": "先让旧标题左移退出，新标题从上方落入。再让两张照片从上下两侧相向进入，同时调换装饰色块的位置。",
+ "S30": "将照片分别设为独立图框，复制页面后逐张修改中心位置和宽度。连续两次向同一方向平滑移动，让相片在画布边缘交替进出。",
+ "S31": "固定白色遮罩和文字，只移动遮罩下的同一张照片。先向左移约 405 磅，再向右移 216 磅，两段都用平滑切换。",
+ "S32": "将照片置于斜切色块下方，向右下方移动照片，同时横向拉开斜面。接着依次显示标题、标记和正文。",
+ "S33": "固定群像，先收小圆形取景框，让头像和左侧文字进入。下一步保持圆窗大小，把它移向右上方，同时从左边引入下一位人物。",
+ "S35": "将每章的色签和插图分层。复制上一页，向内收拢旧图，横向展开下一章色签并换色，再展开对应插图。",
+ "S36": "将照片围绕画面下方的轴心排成轮盘。每次让整组旋转 60°，起步加速、落位减速，标题和正文留在原位。",
+ "S37": "把标本和两道圆环分开，移动标本至右下方，同时放大圆环。让下一组内容从中心显露，落位后保留左文右图。",
+ "S39": "将图像和卡片放在不同层，横向拉开竖向遮罩。让旧卡片退出，新卡片沿图片前缘移入，两次换景都在末段减速。",
+ "S41": "将同一照片叠放两份，前景小图留在原位，底图向左上移动并放大。最后渐显小图的白色边框。",
+ "S42": "固定圆台，将旧产品缩回右下角，再从缩略图位置向左上放大下一件。旧文字向左退出，新文字从右进入。",
+ "S44": "固定进度条左端，让右端先越过目标刻度，再略微回缩并停稳。让百分比标签始终跟着右端移动。",
+ "S48": "把系统图拆成底盘、数据层、融合节点和屏阵，按从下到上的顺序依次进入，最后显示两侧说明。",
+ "S49": "先让上一张索引卡回落，同时升起第二张卡，其余卡片不动。主图淡出至白底后再淡入下一张照片。",
+ "S50": "将胶片、齿孔和照片编为一组，沿胶片倾斜方向连续移动整组，左侧文字保持固定。",
+ "S52": "固定中心内容，让四组档案沿对角线滑入并放大。按左上、右上、右下、左下的顺序错开启动，临近终点时减速。",
+ "S55": "让上下两行文字相向靠拢，逐步收紧字距。分别叠加暖白和冰蓝光带，让亮部扩展后渐隐。",
+ "S57": "固定坐标轴，按月份从左到右展开折线。把焦点移到关键数据点后，再显示对应的原因标注。",
+ "S58": "在新页保留上一季底图，将下一季照片叠在上方淡入。旧索引回落，新索引上移，换图时同步更新后续页的同名底图和缩略图。",
+ "S62": "将章号和画框分层。旧章号向上卷出，新章号从下方进入，同时扩大画框右侧开口，顶部说明位置保持不变。",
+ "S63": "旧插图向上退出，新插图从上方落入。错开两组文字的进出时间，让导航圆点沿蓝线右移，最后从下方引入统计圆片。",
+ "S64": "让斜切海报先退出，再沿上下两条轨道移动四张人物图。将人物排成一行时显示各自的角色说明。",
+ "S65": "以地图热点为放大中心，先放大地图，再展开详情牌。返回时先收起详情牌，再把地图缩回总览。",
+ "S69": "将各组柱形底边对齐。增加柱高时把中心上移增量的一半，逐组错开起步，再从后半段接入增幅标记和连线。",
+ "S72": "把照片排成上下两条连续胶片，上轨向右、下轨向左。设置短暂加速后保持匀速，确保相邻照片之间没有空隙。",
+ "S73": "将四张工序卡叠在中央，分别沿扇形路径移出。移动到半程时转角最大，接近终点时减速并回正。",
+ "S80": "将右侧照片分成两列，分别向上和向下等速滑动。把文字与波纹边界放在固定的前景层。",
+ "S81": "在每条弧形轨道下方放置对应的彩色弧线，让三条弧线同时上移、减速归位，再依次淡入数值、样本和统计口径。",
+ "S82": "固定前三组气泡的间距，让它们整体上移。将第四组单独放在下方，稍后沿同一方向跟进。",
+ "S83": "在照片上方放置镂空文字遮罩，只给底图添加向左的移动路径，开启平滑开始、平滑结束和自动翻转。",
+ "S84": "将照片放在上下两块遮幕之间。照片向下移动，两块遮幕以不同幅度推进，标题同时上移，最后留出横向取景窗。",
+ "S86": "将裁切好的照片放在镂空字框下方。固定字框、标题和前景照片，让底图从右向左移动，末段减速。",
+ "S89": "复制并列的三张卡片，在后一页改为纵向排列。将底部蓝色结论栏扩展成右侧图文区，用平滑切换连接两页。",
+ "S95": "以书脊为中心排好左右两页。复制跨页并替换内容，设置从右向左的卷页切换，让右页越过书脊落到左侧。",
+ "S97": "在起始页把画框缩小、倾斜并移到左上方。复制到下一页，放大回正并移至落点，平滑切换设为 1.31 秒。",
+ "S99": "将左栏移到画布外，给它添加贴边滑入和末段减速。面板停住后，让主标题和三组文字依次进入。",
+ "S106": "把照片按远近分层，复制页面后将右侧照片移到中央并放大，将原来的主图缩小移到左侧。用平滑切换衔接并更新图注。",
+ "S110": "将百位、十位和个位分别做成数字列，用同色遮罩只露出一行。按目标读数设置三列的滚动距离，让每列都停在同一基线上。",
+ "S133": "从页面下方移入白卡，停稳后放大主图。保留同一图形的位置和柔化边缘，末步切换为去色版本。",
+ "S137": "复制图册页，在详情页把选中的同名缩略图放大到满版。给缩略图和大图分别添加跳转与返回链接，前后用平滑切换衔接。",
+ "S141": "在原图上叠一层暗色遮罩，再用同一张照片裁出圆窗。移动圆窗时同步调整裁剪区域，让窗内外景物对齐。",
+ "S144": "固定右侧阅读栏，让正文先归位。大图稍后向左收回，平滑切换设为 1.12 秒。",
+ "S145": "将每张卡的宽度从 148 磅收至 3 磅，在最窄处切换卡面，再向外展开。两段分别用约 0.57 秒和 0.59 秒。",
+ "S149": "用同一组数据制作柱形图和环形图。复制图表卡片，依次放大柱形卡、放大环形卡，最后并排显示，切换时长设为 1.16 秒。",
+ "S154": "将章节菜单和选中线分开。复制页面后将选中线移到下一章，保持同名对象，用约 1 秒的平滑切换连接。",
+ "S162": "跨页保留同名关键词，在后一页同时缩小字号、移动位置并调浅颜色，让远处的文字逐步收拢。",
+ "S176": "固定左栏、标题和图例，为各区柱形保留独立的同名对象。逐页调整柱高，保持底边与刻度一致，再用平滑切换串联。",
+ "S177": "将六个取景窗叠在图片上方。先用约 0.3 秒淡去遮光层，再依次擦入右侧三段说明。",
+ "S183": "复制年份和弧轨，在后一页沿弧线移动年份，放大并加深当前年份，同时换入对应正文。两次平滑切换分别设为 1.24 秒和 1.41 秒。",
+ "original-01": "将展品加入工作台并导出工程包，按包内的版式和时间表分别设置背景叠化、胶囊伸缩和正文位移，最后让四组图文依次从下方进入。",
+ "MP01": "固定日期轴，将游标移到下一里程碑。等游标到位，再展开该节点的交付要求。",
+ "MP02": "将两套方案的容量放在同一量尺下对比。复制页面，把选中方案的数字移入推荐区，保留同名对象以便平滑衔接。",
+ "MP03": "先显示总增量，再将其拆成两组来源。放大关键来源的占比，换数据时同步更新总量、分项和百分比。",
+ "MP04": "将任务卡沿流程移动，到需要核验的节点时停住。用下一次单击解除停顿，让同一张卡继续移到发布位置。",
+ "MP05": "在四象限中圈出优先风险，放大对应区域，随后依次显示量化后果和应对措施。",
+ "MP06": "在时间轴上标出待删片段，放大对应波形。移除选段后将前后两段接合，再为返回总览设置页内链接。",
+ "MP07": "在嵌入工作簿里更新预算，用统一量尺绘制瀑布图。把焦点框收窄到节省额，再移到新的结余。",
+ "MP08": "在原图上标记证据点，将圆圈、引线和说明分别放置。以证据点为圆心裁剪放大照片，让标记始终指向同一处。",
+ "MP09": "将建议页上的两项证据分别链接到客流表和成本表。给每个分支加上返回建议页的链接，便于按提问顺序展示。",
+ "MP10": "固定起点、终点和公共地标，分别绘制两条路线及站点。切换路线时只更新线路、停靠条件和耗时。",
+ "MP11": "在同一张分布图上标出当前时限和目标时限。移动目标线时分别强调原有超时与新增超时的部分。",
+ "MP12": "保留通知中的原有文字框，将日期和地点从文末移到版面上方。放大日期色块，再排好正文与受众信息。",
+ "MP13": "先缩短一条非关键任务条，保持合稿时间不动。再缩短关键任务条，将合稿线向左移动，同步更新总工期。",
+ "MP14": "将校对时段的起止点编为一组，保持区间宽度不变，整体向前平移。同步修改完稿时间和截止线旁的余量。",
+ "MP15": "将封面、票数和名称分别编成组，先上下错开，再按复核后的票数交换位置，最后突出获选封面。",
+ "MP16": "固定房间边界和入口，让两张工作台沿相反方向移动。等中间区域腾空后，再显示可用面积。",
+ "MP17": "将每句引语与代号编成一组，复制到第 2 页后按主题移动整组，平滑切换设为 1.60 秒。第 3 页把重点引语移到页首，从 19 磅放大到 37 磅，平滑切换设为 1.75 秒。",
+ "MP18": "把两层同样的文字分别着色，先向相反方向错开，再让两层回到同一位置。换字时同步修改两层，保持字号与基线一致。"
+};
+
+const details=$('details');
+details.addEventListener('close',()=>{
+ detailPlayer?.destroy();detailPlayer=null;
+ $('detail-content').replaceChildren();
+ syncAllThumbs();syncSpotlight();
+});
+
+function addDownloads(x,actions){
+ const files=make('div','glass download-options');
+ files.id='detail-downloads';files.hidden=true;
+ files.setAttribute('role','group');files.setAttribute('aria-label','下载选项');
+ for(const [label,path,name] of [['可编辑 PPTX',x.nativeDeck,'template.pptx'],['实播 MP4',x.nativeVideo,'preview.mp4'],['制作说明',x.nativeGuide,'guide.md']]){
+  const href=safe(path);if(!href)continue;
+  const a=make('a','native-download',label);a.href=href;a.download=x.id+'-'+name;
+  a.setAttribute('aria-label','下载'+label);
+  a.addEventListener('click',()=>setOpen(false,true));
+  files.append(a);
+ }
+ if(!files.childElementCount)return;
+ const trigger=exhibitAction('download','下载展品：'+x.title,()=>setOpen(files.hidden));
+ trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls',files.id);
+ function setOpen(open,restore=false){
+  files.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
+  if(open||restore)trigger.focus({preventScroll:true});
+ }
+ const abort=new AbortController(),opts={signal:abort.signal};
+ details.addEventListener('close',()=>abort.abort(),{once:true});
+ details.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  if(!files.hidden){event.preventDefault();setOpen(false,true);}
+ },opts);
+ function outside(event){
+  if(!files.hidden&&!trigger.contains(event.target)&&!files.contains(event.target))setOpen(false);
+ }
+ details.addEventListener('pointerdown',outside,opts);
+ details.addEventListener('focusin',outside,opts);
+ actions.append(trigger,files);
+}
+
 function openDetails(x,playExplicitly=false){
- const dlg=$('details'),body=$('detail-content');
- if(timer!==null)clearTimeout(timer);timer=null;const token=++detailToken;
- $('detail-title').textContent=x.title;dlg.dataset.exhibitId=x.uid;body.replaceChildren();
- detailPlayer?.destroy();
- const pics=make('div','detail-pics');
- detailPlayer=mountMotion(x,pics,true,()=>{if($('details').open&&!pics.hidden&&!document.hidden&&motionAllowed())detailPlayer?.play()?.catch?.(()=>{});});
- function addDetailAction(preview){
-  preview.classList.add('detail-action-preview');
-  const actions=make('div','exhibit-actions');
-  actions.append(exhibitAction('plus','加入工作台：'+x.title,()=>{add(x.uid);dlg.close();}));
-  preview.append(actions);
- }
- if(detailPlayer)addDetailAction(pics);
- else x.slides.forEach((p,i)=>{
-  const preview=make('div');preview.append(picture(p,x.title+' 第 '+(i+1)+' 页','detail-pic','eager'));
-  addDetailAction(preview);pics.append(preview);
+ const body=$('detail-content');
+ $('detail-title').textContent=x.title;details.dataset.exhibitId=x.uid;
+ const pics=make('div','detail-pics detail-action-preview');
+ body.replaceChildren(pics);
+ detailPlayer=mountMotion(x,pics,true,()=>{
+  if(details.open&&!pics.classList.contains('viewing-frame')&&!document.hidden&&motionAllowed())detailPlayer?.play()?.catch?.(()=>{});
  });
- body.append(pics);
- const originals=make('section','detail-originals'), heading=make('h3','',x.nativeVideo?'已确认的展品静帧':'原版页面'), tabs=make('div','original-tabs');
- const still=make('div','detail-original-view');still.hidden=true;
- const stillImg=picture(x.slides[0],'','detail-pic','eager');
- still.append(stillImg);addDetailAction(still);originals.append(heading,tabs,still);
- const showMotion=button('返回动效','secondary return-motion',()=>{
-  still.hidden=true;pics.hidden=false;showMotion.hidden=true;
-  for(const b of tabs.querySelectorAll('button:not(.return-motion)'))b.setAttribute('aria-pressed','false');
-  detailPlayer?.play()?.catch?.(()=>{});
- });
- showMotion.hidden=true;
- x.slides.forEach((path,i)=>{
-  const b=button('参考图 '+(i+1),'secondary',()=>{
-   detailPlayer?.pause();
-   stillImg.src=safe(path);stillImg.alt=x.title+' · 参考图 '+(i+1);
-   still.hidden=false;pics.hidden=true;showMotion.hidden=false;
-   for(const tab of tabs.querySelectorAll('button:not(.return-motion)'))tab.setAttribute('aria-pressed',String(tab===b));
-  });
-  b.setAttribute('aria-pressed','false');tabs.append(b);
- });
- tabs.append(showMotion);body.append(originals);
- const tools=make('div','detail-tools');
- for(const [label,path,name] of [['下载可编辑 PPTX',x.nativeDeck,'template.pptx'],['下载实播 MP4',x.nativeVideo,'preview.mp4'],['下载制作说明',x.nativeGuide,'guide.md']]){
-  const href=safe(path);if(!href)continue;const a=make('a','secondary native-download',label);a.href=href;a.download=x.id+'-'+name;tools.append(a);
- }
- const page=guidePage(x),pdf=x.pdf||collections.find(y=>y.id===x.collection)?.pdf;
- if(pdf&&safe(pdf)){const a=link('打开图鉴 PDF',pdf+(page>0?'#page='+page:''),true);if(a)tools.append(a);}
- body.append(tools);
- const f=list(x.frames).map((v,i)=>typeof v==='string'?{label:v,time:i}:v).filter(Boolean);
- if(f.length){
-  const section=make('section','story'),g=make('div','frames'),stage=make('div','frame-stage');
-  section.append(make('h3','','动效分镜'),g,stage);
-  const cap=make('span',''),preview=picture(x.slides[0],x.title+'分镜','');
-  preview.loading='eager';stage.append(preview,cap);
-  let cur=0;
-  function show(i){cur=i;const frame=f[i],src=safe(frame.image||frame.src);if(src){preview.src=src;stage.classList.add('active');if(motionAllowed())preview.animate([{opacity:.5},{opacity:1}],{duration:160});}else stage.classList.remove('active');
-   cap.textContent=(frame.time??'')+' '+(frame.label||'');g.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ if(!detailPlayer)pics.append(picture(x.slides[0],x.title,'detail-pic','eager'));
+ const actions=make('div','exhibit-actions');
+ actions.append(exhibitAction('plus','加入工作台：'+x.title,()=>{add(x.uid);details.close();}));
+ addDownloads(x,actions);
+ pics.append(actions);
+ const frames=list(x.frames).filter(f=>f&&safe(f.image||f.src));
+ if(frames.length){
+  const story=make('section','story'),strip=make('div','frames');
+  const still=button('','frame-view',()=>select(-1));
+  still.hidden=true;
+  const photo=make('img');
+  still.append(photo,make('span','','返回动效'));pics.append(still);
+  let current=-1;
+  function select(i){
+   current=i===current?-1:i;
+   const frame=frames[current];
+   if(frame){
+    detailPlayer?.pause();
+    photo.src=safe(frame.image||frame.src);photo.alt=x.title+' · '+frame.label;
+    if(motionAllowed())photo.animate([{opacity:.65},{opacity:1}],{duration:180});
+   }else{
+    if(still.contains(document.activeElement))strip.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+    if(previewEnabled()||playExplicitly)detailPlayer?.play()?.catch?.(()=>{});
+   }
+   still.hidden=!frame;pics.classList.toggle('viewing-frame',!!frame);
+   for(const [j,b] of Array.from(strip.children).entries())b.setAttribute('aria-pressed',String(j===current));
   }
-  f.forEach((v,i)=>{const b=button('','frame',()=>{if(timer!==null)clearTimeout(timer);timer=null;show(i);});b.setAttribute('aria-pressed','false');if(safe(v.image||v.src)) b.append(picture(v.image||v.src,'',''));b.append(make('time','',String(v.time??'')),make('span','',v.label||''));g.append(b);});
-  if(!detailPlayer&&f.some(v=>safe(v.image||v.src))){tools.append(button('依次查看静帧','secondary',()=>{
-   if(timer!==null)clearTimeout(timer);show(0);if(!motionAllowed())return;const wait=i=>{if(i>=f.length||token!==detailToken)return;timer=setTimeout(()=>{show(i);wait(i+1);},800);};wait(1);
-  }));}
-  show(cur);body.append(section);
+  frames.forEach((f,i)=>{
+   const b=button('','frame',()=>select(i));
+   b.setAttribute('aria-pressed','false');
+   const label=[...new Set([f.time,f.label].filter(Boolean))].join(' · ');
+   b.append(picture(f.image||f.src,'',''),make('span','',label||String(i+1)));strip.append(b);
+  });
+  story.append(make('h3','','动效分镜'),strip);body.append(story);
  }
- const grid=make('div','detail-grid');
- for(const [label,value] of [['展品说明',x.summary],['从参考到本页',x.sourceStudy],['版式与构图',x.layout],['图层顺序',x.layers],['原设计动效与时序',x.motion],['复刻方法',x.implementation]]){
-  const t=asText(value);if(!t)continue;const sec=make('section');sec.append(make('h3','',label),make('p','',t));grid.append(sec);
+ const method=exhibitMethods[x.id]||asText(x.implementation);
+ if(method){
+  const section=make('section','detail-method');
+  section.append(make('h3','','复刻方式'),make('p','',method));body.append(section);
  }
- const urls=list(x.sources).map(v=>typeof v==='string'?link(v,v,false):link(v.title||v.url,v.url,false)).filter(Boolean);
- if(urls.length){const s=make('section');s.append(make('h3','','参考来源'));const u=make('ul');for(const l of urls){const li=make('li');li.append(l);u.append(li);}s.append(u);grid.append(s);}
- body.append(grid);dlg.showModal();syncAllThumbs();syncSpotlight();
+ details.showModal();body.scrollTop=0;syncAllThumbs();syncSpotlight();
  if((playExplicitly||previewEnabled())&&!document.hidden)detailPlayer?.play()?.catch?.(()=>{});
 }
 function cleanName(s){return (s.trim()||'未命名演示').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_').replace(/[ .]+$/,'').slice(0,70)||'演示工程';}
