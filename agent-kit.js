@@ -54,13 +54,13 @@ window.AgentKit=(()=>{
    const ref='ppt/slides/_rels/'+part.split('/')[1]+'.rels';
    const relationships=xml[ref]?rels(ref):{};
    return {source:i+1,part:'ppt/'+part,objects,targets,relationships,transition:serialize(transition),
-    timingPart:timing?'p:timing':null,sequence:timing?all(timing,'cTn').filter(el=>el.hasAttribute('presetID')||el.hasAttribute('nodeType')).map(el=>({
+    timingXml:serialize(timing),timingPart:timing?'p:timing':null,sequence:timing?all(timing,'cTn').filter(el=>el.hasAttribute('presetID')||el.hasAttribute('nodeType')).map(el=>({
      ...attrs(el),start:attrs(find(el,'cond')),target:find(el,'spTgt')?.getAttribute('spid')
     })):[]};
   });
   return {sizeEMU,slides};
  }
- const prompt='解压工程，先读 START_HERE.md 和 agent/PLAN.json。逐件读 agent/BRIEF.md 的复刻方式和对应 REBUILD.md，按短大纲改写内容，逐件复用原生 PPTX。按 agent/CONTENT.json 的对象编号填写 replacement，用 python agent/build.py 装配。确保图形、字级、裁切、层级、动画和分镜与模板一致。保留可编辑性，在桌面 PowerPoint 实播，逐一核验关键时刻、跨页衔接和换内容后的复用。交付 PPTX、MP4 和差异记录。';
+ const prompt='解压工程，先读 START_HERE.md 和 agent/PLAN.json。逐件读 agent/BRIEF.md 和 REBUILD.md 的关键动效。复刻以各件 recipe 和馆内原稿为准，保留对象配对、遮罩、触发与时序。换内容按相对位置重算，原片仅作对照，按短大纲改写内容，逐件复用原生 PPTX。按 agent/CONTENT.json 的对象编号填写 replacement，用 python agent/build.py 装配。确保图形、字级、裁切、层级、动画和分镜与模板一致。保留可编辑性，在桌面 PowerPoint 实播，逐一核验关键时刻、跨页衔接和换内容后的复用。交付 PPTX、MP4 和差异记录。';
  // The public snapshot contains all original decks and their verified digests.
  function makePlan(blocks,outline,registry,verified){
  if(!blocks.length||blocks.length>100||typeof outline!=='string'||outline.length>4000)throw Error('请选择展品并核对大纲长度');
@@ -119,12 +119,11 @@ window.AgentKit=(()=>{
    Object.assign(u,{deck:x.nativeDeck,recording:x.nativeVideo,guide:x.nativeGuide,source:x.sources,reference:x.folder+'/SPEC.json'});
    u.recipe=x.recipe;
    guide.push('## '+u.instance+' · '+u.title,'',...u.notes,'',
-    '### 复刻方式 · '+x.recipe.origin,'',x.recipe.label+(x.recipe.url?' '+x.recipe.url:''),'',
-    ...x.recipe.steps.map((step,j)=>(j+1)+'. '+step),'',x.recipe.check,'');
+    ...window.ExportBrief.motionNotes(x.recipe));
    if(!info)continue;
    u.sha256=info.sha256;u.objectMap=x.folder+'/OBJECTS.json';
    output.push([u.objectMap,json(info)]);
-   guide.push('原稿 '+u.deck+'，对象、裁切和时间线索引 '+u.objectMap+'。','');
+   guide.push('原稿 '+u.deck+'，按源页核对对象、裁切、transition 与 timingXml，详见  '+u.objectMap+'。','');
    for(const p of u.pages){
     const slide=info.slides[p.source-1];
     p.part=slide.part;

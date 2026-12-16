@@ -402,11 +402,11 @@ button,input,select,textarea{font-family:var(--sans)}
 .method-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
 .method-head :is(a,span){font:500 13px/1.6 var(--sans)}
 .method-head a{color:var(--red);text-underline-offset:4px}
-.detail-method ol{margin:6px 0 0;padding:0 0 0 1.8em;font:400 15px/1.75 var(--sans);overflow-wrap:anywhere}
-.detail-method li{padding-left:.45em;margin-bottom:.58em}
-.detail-method li::marker{font:500 .92em var(--sans);color:var(--red);content:counter(list-item,decimal-leading-zero)}
-.detail-method .method-check{margin:14px 0 0;padding-left:.9em;border-left:2px solid #aa593b55;font-size:14px}
+.detail-method dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin:12px 0 0;font:400 15px/1.75 var(--sans)}
+.detail-method dt{font-weight:550;color:var(--red);white-space:nowrap}
+.detail-method dd{margin:0;overflow-wrap:anywhere;text-wrap:pretty}
 @media(max-width:720px){
- .detail-method ol{font-size:14px;padding-left:1.55em}
+ .detail-method dl{display:block;font-size:14px}
+ .detail-method dt{margin:10px 0 2px}
  .method-head a{padding-block:5px}
 }
