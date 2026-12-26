@@ -132,6 +132,18 @@ function disposeThumb(node){
  if(!record)return;
  thumbObserver?.unobserve(node);record.player.destroy();thumbs.delete(node);
 }
+// Reserve the first requests for the five covers. Warm gallery posters ahead of scrolling.
+const nearbyPosters=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(entry.isIntersecting)loadPoster(entry.target);
+ }
+},{rootMargin:'560px 0px'}):null;
+function loadPoster(video){
+ if(!video.dataset.poster)return;
+ nearbyPosters.unobserve(video);
+ video.poster=video.dataset.poster;
+ delete video.dataset.poster;
+}
 function mountMotion(x,into,interactive,onEnd){
  if(x.rasterTimeline&&window.ExportReference?.rasterPlayer){
   const images=[{src:safe(x.poster||x.slides[0]),time:0},...list(x.frames).map(f=>({src:safe(f.image),time:f.ms}))].filter(f=>f.src&&Number.isFinite(f.time));
@@ -151,7 +163,12 @@ function mountMotion(x,into,interactive,onEnd){
   if(poster)v.poster=poster;
   v.classList.add('waiting-frame');
   v.addEventListener('loadeddata',()=>v.classList.remove('waiting-frame'),{once:true});
- }else if(poster)v.poster=poster;
+ }else if(poster){
+  if(!interactive&&nearbyPosters){
+   v.dataset.poster=poster;
+   nearbyPosters.observe(v);
+  }else v.poster=poster;
+ }
  if(!interactive){v.tabIndex=-1;v.setAttribute('aria-hidden','true');}
  else v.setAttribute('aria-label',x.title+' PowerPoint 实播');
  into.append(v);
@@ -163,7 +180,7 @@ function mountMotion(x,into,interactive,onEnd){
   if(destroyed||backup)return;
   preview?.destroy();
   const poster=picture(x.poster||x.slides[0],x.title+'预览图','thumb','eager');
-  v.pause();v.remove();
+  nearbyPosters?.unobserve(v);v.pause();v.remove();
   if(!interactive&&x.motionFallback)backup=mountCardImage(x,into,poster);
   else {into.append(poster);backup={play(){},pause(){},destroy(){poster.remove();}};}
   if(playing)backup.play();
@@ -172,10 +189,11 @@ function mountMotion(x,into,interactive,onEnd){
  return {element:v,play(){
   playing=true;
   if(backup)return backup.play();
+  loadPoster(v);
   if(v.ended&&!preview)v.currentTime=0;
   return (preview?preview.play():v.play())?.catch(error=>{if(error.name!=='AbortError')fallback();});
  },pause(){playing=false;preview?.pause();v.pause();backup?.pause();},destroy(){
-  destroyed=true;preview?.destroy();v.pause();v.removeAttribute('src');v.load();v.remove();backup?.destroy();
+  destroyed=true;nearbyPosters?.unobserve(v);preview?.destroy();v.pause();v.removeAttribute('src');v.load();v.remove();backup?.destroy();
  }};
 }
 
