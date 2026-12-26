@@ -1,17 +1,29 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>版式博物馆 · Slide Museum</title><meta name="description" content="收藏、试放、拼装具有设计感的幻灯片版式与动效。"><link rel="stylesheet" href="styles.css?v=39"><link rel="stylesheet" href="folio.css?v=41"><link rel="icon" type="image/png" href="press.png"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>版式博物馆 · Slide Museum</title><meta name="description" content="收藏、试放、拼装具有设计感的幻灯片版式与动效。"><link rel="stylesheet" href="lg-crystal.css?v=42"><link rel="stylesheet" href="styles.css?v=39"><link rel="stylesheet" href="folio.css?v=41"><link rel="stylesheet" href="museum.css?v=42"><link rel="icon" type="image/png" href="press.png"><script>
+try {
+ const pref=localStorage.getItem('museum:appearance');
+ if(pref==='dark'||(pref==='system'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark';
+} catch {}
+</script></head>
 <body><header class="mast">
 <a class="mastbrand" href="./" aria-label="Slide Museum"><span id="dock-wordmark" class="brand-slot" aria-hidden="true">Slide Museum</span></a>
 <h1 id="travel-wordmark" lang="en" aria-label="Slide Museum · 版式博物馆">Slide Museum</h1>
-<button id="settings-toggle" class="toolbar-button" type="button" popovertarget="museum-settings" aria-label="设置"><span class="settings-gear" aria-hidden="true"></span></button>
+<button data-lg-button id="settings-toggle" class="toolbar-button" type="button" popovertarget="museum-settings" aria-label="设置"><span class="settings-gear" aria-hidden="true"></span></button>
 <div id="museum-settings" class="museum-popover" popover aria-label="设置">
- <button id="preview-toggle" type="button">暂停动画</button>
+ <div class="l08-inner">
+  <div id="appearance" data-lg-shell role="group" aria-label="外观">
+   <button type="button" data-value="light">浅色</button>
+   <button type="button" data-value="system">跟随系统</button>
+   <button type="button" data-value="dark">深色</button>
+  </div>
+  <label data-lg-switch><span>自动播放</span><input id="preview-toggle" type="checkbox"></label>
+ </div>
  <div class="mast-stats"><b id="stat-items">—</b> 件展品 <span aria-hidden="true">/</span> <b id="stat-collections">—</b> 套图鉴</div>
 </div>
 </header>
-<button id="bench-toggle" class="dock-toggle btn-glass" type="button" aria-controls="bench" aria-expanded="false"><span class="dock-mark" aria-hidden="true"></span><span>工作台</span><b id="dock-count" hidden></b></button>
-<main>
- <div class="featured-deck" id="featured-deck">
+<button data-lg-button id="bench-toggle" class="dock-toggle btn-glass" type="button" aria-controls="bench" aria-expanded="false"><span class="dock-mark" aria-hidden="true"></span><span>工作台</span><b id="dock-count" hidden></b></button>
+<main class="l10-shell">
+ <div class="featured-deck l10-hero" id="featured-deck">
   <div class="folio-print" aria-hidden="true"><canvas></canvas></div><div class="home-brand" aria-hidden="true">
    <span id="home-wordmark" class="brand-slot">Slide Museum</span>
    <span class="home-brand-note"><span>版式博物馆</span></span>
@@ -22,8 +34,8 @@
    <div class="spotlight-info"><span class="spotlight-label">今日推荐</span><h2 id="spotlight-title"></h2></div>
   </section>
   <div id="spotlight-arrows" hidden>
-   <button id="spotlight-prev" class="btn-glass" type="button" aria-label="向左切换推荐" aria-controls="spotlight"></button>
-   <button id="spotlight-next" class="btn-glass" type="button" aria-label="向右切换推荐" aria-controls="spotlight"></button>
+   <button data-lg-button id="spotlight-prev" class="btn-glass" type="button" aria-label="向左切换推荐" aria-controls="spotlight"></button>
+   <button data-lg-button id="spotlight-next" class="btn-glass" type="button" aria-label="向右切换推荐" aria-controls="spotlight"></button>
   </div>
   <p id="spotlight-status" class="sr-only" role="status"></p>
   </div>
@@ -31,27 +43,34 @@
  </div>
 <div id="shell" class="shell dock-shut">
 <button id="bench-scrim" type="button" class="bench-scrim" aria-label="关闭工作台" hidden></button>
-<aside id="bench" class="bench glass" aria-labelledby="bench-title"><div class="section-top"><div class="bench-head"><h2 id="bench-title">拼装工作台</h2><span id="bench-total"></span><button id="bench-close" class="icon-btn bench-action remove" type="button" aria-label="收起工作台"><span class="exhibit-action-symbol" aria-hidden="true"></span></button></div></div><div id="bench-fields" hidden><label class="field">项目名<input placeholder="未命名演示" id="project" maxlength="80" autocomplete="off"></label><label class="field outline-label"><span>演示大纲 <output id="outline-mode"></output></span><textarea id="outline" rows="3" maxlength="4000" placeholder="每件一行，或粘贴整份短大纲"></textarea></label>
-<details id="options"><summary>制作要求</summary><label class="field"><textarea aria-label="补充给 Agent 的制作要求" id="brief" rows="2" maxlength="2000" placeholder="受众、措辞、保留的素材"></textarea></label></details></div><div id="dropzone" class="dropzone" role="region" aria-label="展品拖放区，也可以点展品卡片上的加入"></div><div class="bench-bottom"><button id="export" class="primary btn-glass" hidden disabled>导出 Agent 工程包</button><button id="copy-task" class="btn-glass" type="button" hidden>复制任务</button><p id="result" class="sr-only" role="status" aria-live="polite"></p></div></aside><div id="touch-drop" class="glass" role="region" aria-label="将展品放入工作台" inert></div><p id="bench-announcement" class="sr-only" role="status"></p>
-<section class="gallery" aria-label="展厅">
+<aside id="bench" data-lg-rail data-side="left" class="bench glass" aria-labelledby="bench-title"><div class="rail-content"><div class="section-top"><div class="bench-head"><h2 id="bench-title">拼装工作台</h2><span id="bench-total"></span><button data-lg-button id="bench-close" class="icon-btn bench-action remove" type="button" aria-label="收起工作台"><span class="exhibit-action-symbol" aria-hidden="true"></span></button></div></div><div id="bench-fields" hidden><div class="field"><label for="project">项目名</label><div data-lg-input><input placeholder="未命名演示" id="project" maxlength="80" autocomplete="off"></div></div><label class="field outline-label"><span>演示大纲 <output id="outline-mode"></output></span><textarea id="outline" rows="3" maxlength="4000" placeholder="每件一行，或粘贴整份短大纲"></textarea></label>
+<div id="options" data-lg-accordion><div data-acc-item><button type="button" data-acc-trigger aria-controls="brief-panel">制作要求</button><div data-acc-body id="brief-panel"><label class="field"><textarea aria-label="补充给 Agent 的制作要求" id="brief" rows="2" maxlength="2000" placeholder="受众、措辞、保留的素材"></textarea></label></div></div></div></div><div id="dropzone" class="dropzone" role="region" aria-label="展品拖放区，也可以点展品卡片上的加入"></div><div class="bench-bottom"><button data-lg-button id="export" class="primary btn-glass" hidden disabled>导出 Agent 工程包</button><button data-lg-button id="copy-task" class="btn-glass" type="button" hidden>复制任务</button><div id="export-progress" data-lg-progress hidden aria-label="工程包处理进度"></div><p id="result" class="sr-only" role="status" aria-live="polite"></p></div></div></aside><div id="touch-drop" class="glass" role="region" aria-label="将展品放入工作台" inert></div><p id="bench-announcement" class="sr-only" role="status"></p>
+<section class="gallery l10-main" aria-label="展厅">
  <section id="exhibits" class="exhibit-list" aria-labelledby="gallery-title" tabindex="-1">
   <div class="section-top gallery-top">
    <h2 id="gallery-title">展厅</h2><span id="gallery-total"></span>
-   <div class="gallery-search-tools">
-    <label class="search"><span aria-hidden="true"></span><input id="query" type="search" placeholder="搜索馆藏" aria-label="搜索馆藏"></label>
-    <button id="filters-toggle" class="toolbar-button" type="button" popovertarget="exhibit-filters">筛选</button>
+   <div class="gallery-search-tools" data-lg-gpt-search>
+    <label class="search lg-gsearch__bar lg-crystal-rim"><span aria-hidden="true"></span><input class="lg-gsearch__input" id="query" type="search" placeholder="搜索馆藏" aria-label="搜索馆藏"></label>
+    <button data-lg-button id="filters-toggle" class="toolbar-button" type="button" popovertarget="exhibit-filters"><i class="sliders" aria-hidden="true"></i>筛选</button>
    </div>
   </div>
   <div id="exhibit-filters" class="museum-popover filters" popover aria-label="筛选">
    <label><span>图鉴</span><select id="collection"><option value="">全部图鉴</option></select></label>
    <label><span>分类</span><select id="category"><option value="">全部分类</option></select></label>
    <label><span>原稿页数</span><select id="pages"><option value="">全部页数</option><option value="1">单页</option><option value="2">双页</option><option value="3">三页</option><option value="0">静帧参考</option><option value="-1">待解析</option></select></label>
-   <button id="filters-clear" type="button" hidden>清除筛选</button>
+   <button data-lg-button id="filters-clear" type="button" hidden>清除筛选</button>
   </div>
   <div class="gallery-note"><span id="view-count" class="sr-only" role="status">正在打开馆藏…</span><div id="guides"></div></div>
-  <div id="cards" class="cards"></div><nav id="shelf-pager" class="shelf-pager" aria-label="展厅分页" hidden></nav>
+  <div id="cards" class="cards l10-cards"></div><nav id="shelf-pager" class="shelf-pager" aria-label="展厅分页" hidden></nav>
  </section>
 </section>
 </div></main>
-<dialog id="details" aria-labelledby="detail-title"><div class="dialog-head"><div><h2 id="detail-title"></h2></div><form method="dialog"><button class="close icon-btn bench-action remove" aria-label="关闭展品详情" title="关闭 (Esc)"><span class="exhibit-action-symbol" aria-hidden="true"></span></button></form></div><div id="detail-content"></div></dialog>
-<script src="zip.js?v=2"></script><script src="export-brief.js?v=41"></script><script src="export-reference.js?v=36"></script><script src="export-replay.js?v=34"></script><script src="preview-loop.js?v=2"></script><script src="glasswork.js?v=1"></script><script src="exhibit-glass.js?v=1"></script><script src="fflate.js"></script><script src="agent-kit.js?v=41"></script><script src="app.js?v=41"></script></body></html>
+<button id="resume-detail" hidden type="button" data-lg-button class="lg-crystal-rim"></button>
+<dialog id="details" data-lg-window class="l05-shell" aria-labelledby="detail-title">
+ <div class="dialog-head lg-win__bar">
+  <div data-lg-traffic-lights data-glass="true" role="group" aria-label="预览窗口"></div>
+  <h2 id="detail-title"></h2>
+ </div>
+ <div id="detail-content" class="l05-grid"></div>
+</dialog>
+<script src="zip.js?v=2"></script><script src="export-brief.js?v=41"></script><script src="export-reference.js?v=36"></script><script src="export-replay.js?v=34"></script><script src="preview-loop.js?v=2"></script><script src="glasswork.js?v=1"></script><script src="exhibit-glass.js?v=1"></script><script src="fflate.js"></script><script src="agent-kit.js?v=41"></script><script src="lg-crystal.js?v=42"></script><script src="app.js?v=42"></script><script src="museum.js?v=42"></script></body></html>

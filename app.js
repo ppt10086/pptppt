@@ -4,6 +4,7 @@ const make=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=
 const button=(label,cls,run)=>{const b=make('button',cls,label);b.type='button';b.addEventListener('click',run);return b;};
 function exhibitAction(icon,label,run,kind='exhibit-action'){
  const control=button('',`icon-btn ${kind} ${icon}`,run);
+ control.dataset.lgButton='';
  control.setAttribute('aria-label',label);
  const symbol=make('span','exhibit-action-symbol');symbol.setAttribute('aria-hidden','true');control.append(symbol);
  return control;
@@ -82,6 +83,7 @@ function toggleDock(open,returnFocus=false){
  $('shell').classList.toggle('dock-shut',!open);
  $('bench-toggle').setAttribute('aria-expanded',String(open));
  $('bench').inert=!open;
+ $('bench').dataset.collapsed=String(!open);
  $('bench-scrim').hidden=!compact.matches;
  $('bench-scrim').inert=true;
  if(returnFocus)$('bench-toggle').focus();
@@ -203,12 +205,13 @@ function drawPrint(){
  const phase=printTime*Math.PI/6200;
  ink.clearRect(0,0,w,h);
  ink.lineWidth=Math.max(.72,Math.min(1.2,paper.clientWidth/1750))*w/paper.clientWidth;
+ const lineColor=document.documentElement.dataset.theme==='dark'?'rgba(255,189,154,':'rgba(162,88,58,';
  for(let i=0;i<=lines;i++){
   const t=i/lines;
   const wave=Math.sin(phase-1.55*t),echo=Math.sin(phase-1.55*t-.76);
   const lift=(narrow?.026:.041)*wave;
   const spread=.032*echo;
-  ink.strokeStyle='rgba(162,88,58,'+((84-48*t)/255)+')';
+  ink.strokeStyle=lineColor+((84-48*t)/255)+')';
   ink.beginPath();
   ink.moveTo(-.037*w,h*((narrow?.26:.146)+.396*t+lift));
   ink.bezierCurveTo(w*(.185+spread),h*((narrow?.17:.042)+.597*t+lift),
@@ -438,8 +441,8 @@ function updatePreviewButton(){
  if(!motionAllowed())document.getAnimations().forEach(animation=>animation.cancel());
  requestBrandPosition();
  const playing=previewEnabled();
- previewToggle.textContent=playing?'暂停动画':'播放动画';
- previewToggle.setAttribute('aria-label',playing?'暂停动画':'播放动画');
+ previewToggle.checked=playing;
+ previewToggle.closest('[data-lg-switch]').__lgSwitch?.sync();
 }
 function thumbCanPlay(r){return r.visible&&previewEnabled()&&!document.hidden&&!$('details').open;}
 function mountCardImage(x,into,poster){
@@ -474,8 +477,8 @@ const thumbObserver=typeof IntersectionObserver==='function'?new IntersectionObs
  }
 }):null;
 function syncAllThumbs(){for(const r of thumbs.values())syncThumb(r);}
-previewToggle.addEventListener('click',()=>{
- const next=!previewEnabled();
+previewToggle.addEventListener('change',()=>{
+ const next=previewToggle.checked;
  if(reduced.matches){
   reducedOptIn=next;
   try{sessionStorage.setItem('museum:motion-opt-in',next?'on':'off');}catch{}
@@ -917,7 +920,7 @@ function renderBench(){
   drop.append(row);
  });
  drop.scrollTop=y;
- if(!items.length){$('result').textContent='';$('options').open=false;}
+ if(!items.length){$('result').textContent='';$('options').__lgAccordion?.collapse();}
  updateOutline();items.forEach(indexDeck);
  const endHeight=startHeight?panel.getBoundingClientRect().height:0;
  if(startHeight&&Math.abs(startHeight-endHeight)>1)benchResize=panel.animate([
@@ -931,15 +934,6 @@ function categoryOptions(){
  const choices=[...new Set([...byId.values()].filter(x=>inCollection(c,x.collection)).map(shelfCategory))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
  select.replaceChildren();opt(select,'','全部分类');choices.forEach(a=>opt(select,a,a));
  if(choices.includes(picked))select.value=picked;
-}
-for(const opener of [$('settings-toggle'),$('filters-toggle')]){
- const panel=$(opener.getAttribute('popovertarget'));
- panel.addEventListener('beforetoggle',event=>{
-  if(event.newState!=='open')return;
-  const anchor=opener.getBoundingClientRect();
-  panel.style.setProperty('--menu-top',anchor.bottom+8+'px');
-  panel.style.setProperty('--menu-right',Math.max(12,innerWidth-anchor.right)+'px');
- });
 }
 let scrollingFrame=0,scrollingDirection=0;
 function exhibitsOffset(){
@@ -1022,7 +1016,15 @@ function renderCards(){
  if(count>1){
   const prev=button('‹ 上一页','',()=>showPage(shelfPage-1)),next=button('下一页 ›','',()=>showPage(shelfPage+1));
   prev.disabled=shelfPage===0;next.disabled=shelfPage===count-1;
-  pager.append(prev,make('span','',(shelfPage+1)+' / '+count),next);
+  pager.append(prev);
+  for(let i=0;i<count;i++){
+   const num=button(String(i+1),'page-index',()=>showPage(i));
+   num.setAttribute('aria-label','第 '+(i+1)+' 页');
+   if(i===shelfPage)num.setAttribute('aria-current','page');
+   pager.append(num);
+  }
+  pager.append(next);
+  for(const b of pager.children)b.dataset.lgButton='';
  }
  const page=items.slice(shelfPage*size,(shelfPage+1)*size);
  const active=new Map(page.map(x=>[x.uid,x]));
@@ -1045,7 +1047,9 @@ function renderCards(){
    const box=make('div','card-main'),meta=make('div','card-meta'),title=make('h3','',x.title);
    meta.append(make('span','',x.category),make('span','',nativePages(x)>0?nativePages(x)+' 页':x.nativeDeck?'原生模板':'静帧参考'));
    visual.append(exhibitActions(x,!!player));
-   box.append(meta,title);card.append(visual,box);
+   card.dataset.lgGlassCard='';
+   const inner=make('div','lg-glass-card__inner');
+   box.append(meta,title);inner.append(visual,box);card.append(inner);
    setupDrag(card,{kind:'new',id:x.uid});
    cardsById.set(x.uid,{card,visual,item:x});
    if(player){thumbObserver?.observe(visual);if(!thumbObserver)syncThumb(record);}
@@ -1810,13 +1814,14 @@ function openDetails(x,playExplicitly=false){
  if(!rows.childElementCount)rows.append(make('dd','',recipe.steps.join(' ')));
  method.append(head,rows);
  body.append(method);
+ $('resume-detail').hidden=true;
  details.showModal();body.scrollTop=0;syncAllThumbs();syncSpotlight();
  if((playExplicitly||previewEnabled())&&!document.hidden)detailPlayer?.play()?.catch?.(()=>{});
 }
 function cleanName(s){return (s.trim()||'未命名演示').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_').replace(/[ .]+$/,'').slice(0,70)||'演示工程';}
 function ext(path){try{const n=new URL(safe(path)).pathname.match(/\.([a-z0-9]{1,6})$/i);return n?'.'+n[1].toLowerCase():'.bin';}catch{return '.bin';}}
 async function asset(path){const url=safe(path);if(!url)throw new Error('展品资源路径不合法');const r=await fetch(url,{redirect:'error'});if(!r.ok)throw new Error('展品资源读取失败 '+r.status);return r.arrayBuffer();}
-async function assembleReference(project,brief,chosen,outline){
+async function assembleReference(project,brief,chosen,outline,onItem){
  const orders=chosen.map((x,i)=>pageOrder(i,x));
  if(!window.ExportBrief||!window.ExportReference||!window.ExportReplay)throw new Error('导出组件未加载，请刷新重试');
  const files=[],items=[],guides=new Map(),cached=new Map(),mapped=new Map();
@@ -1858,6 +1863,7 @@ async function assembleReference(project,brief,chosen,outline){
    reproduction:x.implementation,recipe:recipeFor(x),sources:x.sources,guide:guide?guides.get(guide):undefined,
    guidePage:guidePage(x),sceneStart:slideNo,slides,frames,poster,referenceSlides});
   slideNo+=slides.length;
+  onItem?.(i+1);
  }
  const manifest={schemaVersion:3,projectName:project,outline,aspectRatio:'16:9',slideCount:slideNo-1,brief,createdAt:new Date().toISOString(),referencePlayer:'REFERENCE.html',agentGuide:'START_HERE.md',items};
  setStatus('核对原稿、对象和分镜…');
@@ -1871,16 +1877,22 @@ async function assembleReference(project,brief,chosen,outline){
 }
 $('export').addEventListener('click',async()=>{
  if(busy)return;const chosen=currentItems();if(!chosen.length)return;
+ const bar=$('export-progress'),progress=bar.__lgProgress;
+ const advance=step=>progress?.set(100*step/(chosen.length+2));
+ bar.hidden=false;progress?.set(0,true);
  busy=true;drop.inert=true;$('bench-fields').inert=true;$('export').disabled=true;$('export').setAttribute('aria-busy','true');setStatus('正在读取展品…');
  try{
   const project=cleanName($('project').value),brief=$('brief').value.trim();
-  const {files,manifest}=await assembleReference(project,brief,chosen,$('outline').value.trim());
+  const {files,manifest}=await assembleReference(project,brief,chosen,$('outline').value.trim(),advance);
+  advance(chosen.length+1);
   setStatus('正在压缩原稿与实播…');
   const blob=await MuseumZip.compress(files);const url=URL.createObjectURL(blob);const link=make('a');
   link.href=url;link.download=project+'-AI工程包.zip';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  progress?.set(100,true);
   setStatus('已导出 '+chosen.length+' 件展品 · '+manifest.nativePageCount+' 页原稿');
  }catch(e){setStatus('导出未完成：'+e.message+'。工作台内容仍保留，可重试。');}
  finally{
+  bar.hidden=true;
   busy=false;drop.inert=false;$('bench-fields').inert=false;$('export').disabled=!currentItems().length;$('export').removeAttribute('aria-busy');
  }
 });
